@@ -1,0 +1,9 @@
+{
+ "id": "via.provider.local",
+ "version": "1.0.0",
+ "title": "Local server (OpenAI-compatible)",
+ "port": "provider",
+ "portMajor": 1,
+ "main": "index.js",
+ "permissions": []
+}

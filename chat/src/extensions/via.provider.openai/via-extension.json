@@ -1,0 +1,9 @@
+{
+ "id": "via.provider.openai",
+ "version": "1.0.0",
+ "title": "OpenAI",
+ "port": "provider",
+ "portMajor": 1,
+ "main": "index.js",
+ "permissions": []
+}

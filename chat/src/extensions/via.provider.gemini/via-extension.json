@@ -1,0 +1,9 @@
+{
+ "id": "via.provider.gemini",
+ "version": "1.0.0",
+ "title": "Google Gemini",
+ "port": "provider",
+ "portMajor": 1,
+ "main": "index.js",
+ "permissions": []
+}
