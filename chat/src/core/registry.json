@@ -86,6 +86,27 @@
    "revision": "d2a70129fb9c264d5a2377ff968cca54057593a88236aa83e84bbbe8cab40a0a"
   },
   {
+   "key": "via:6f45997e4fbcf628b92b",
+   "kind": "part",
+   "slug": "src/core/pipe/adapters.js",
+   "owner": "core",
+   "revision": "1fdaa02b1b4547f8d324ee9d090e40384b03871913078b5702866a3c69f3e14d"
+  },
+  {
+   "key": "via:7abf0c53171eb07fd62c",
+   "kind": "part",
+   "slug": "src/core/pipe/objects.js",
+   "owner": "core",
+   "revision": "0fba34663427ffdfc42ff9406b9b527c597ce5e9022bd836e25f685576b85ad4"
+  },
+  {
+   "key": "via:d57fbd067760243d74b7",
+   "kind": "part",
+   "slug": "src/core/pipe/values.js",
+   "owner": "core",
+   "revision": "4926398cdaf0aaddca4c45069772ced52a63a634688b87154839ab270507fc22"
+  },
+  {
    "key": "via:441f72d4d9306c69ac9c",
    "kind": "part",
    "slug": "src/core/ports.json",
