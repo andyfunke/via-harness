@@ -265,7 +265,7 @@
    "kind": "part",
    "slug": "src/extensions/via.source.skill/index.js",
    "owner": "via.source.skill",
-   "revision": "f81cc7fb8c65ab15e156a33f9c699a04d19689ff49c253780b3449c22c4cd509"
+   "revision": "8c12517b3a9d813859ef5b9dc94f47507d4b7b72c19372e0fc0ee5f0e242c2d8"
   },
   {
    "key": "via:b316ed3dad486fdf4875",
@@ -475,7 +475,7 @@
    "kind": "part",
    "slug": "src/main/make/sandbox.js",
    "owner": "via.rails",
-   "revision": "07b3ebc635871484677c59dfc8d617cb688ecdd9babaa45ce49a50a6f1aa1aab"
+   "revision": "e3a518a9cda82c2ecccf9ef6bf5e52d52b67f5f880ec526606d5ad7a6921e9c2"
   },
   {
    "key": "via:0c67a09db67ad994ae95",
