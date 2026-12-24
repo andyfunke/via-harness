@@ -2,23 +2,34 @@
 const path = require('path');
 const { createSender } = require('./send');
 const { readAll } = require('./attach');
-const { listModels: list, resolveLocal } = require('./providers');
+const { listModels: list } = require('./providers');
+const registry = require('../core/registry');
 
-const PROVIDERS = ['anthropic', 'openai', 'gemini', 'local'];
 const THEMES = ['system', 'light', 'dark'];
 
-function checkBaseUrl(baseUrl, provider) {
+function providerNamed(name) {
+  const p = registry.get('provider', name);
+  if (!p) throw new Error('unknown provider ' + name);
+  return p;
+}
+
+function checkBaseUrl(baseUrl, p) {
   if (!baseUrl) return;
   let url = null;
   try { url = new URL(baseUrl); } catch { /* reported below */ }
   const ok = url && (url.protocol === 'https:' ||
-    (url.protocol === 'http:' && (provider === 'local' || ['127.0.0.1', 'localhost'].includes(url.hostname))));
+    (url.protocol === 'http:' && (p.anyHttp || ['127.0.0.1', 'localhost'].includes(url.hostname))));
   if (!ok) throw new Error('Base URL must start with https:// (http:// only for this computer or a local server)');
 }
 
-function createApi({ store, keys, dialog, clipboard, emit, stream = require('./providers').stream, clock, applyTheme = () => {}, resolve = resolveLocal }) {
+function createApi({ store, keys, dialog, clipboard, emit, stream = require('./providers').stream, clock, applyTheme = () => {}, resolve, problems = [] }) {
   const filesDir = path.join(store.dataDir, 'files');
-  const sender = createSender({ store, stream, keys, emit, filesDir, clock, resolve });
+  // Some providers choose the model at send time (a local server can have switched).
+  const sender = createSender({
+    store, stream, keys, emit, filesDir, clock,
+    needsResolve: (name) => !!registry.get('provider', name)?.resolve,
+    resolve: resolve === undefined ? (conn) => providerNamed(conn.provider).resolve(conn) : resolve,
+  });
   const picked = new Set();
 
   async function choose() {
@@ -85,31 +96,37 @@ function createApi({ store, keys, dialog, clipboard, emit, stream = require('./p
       }));
     },
     async saveModel({ id, provider, model, baseUrl = '', key = '' }) {
-      if (!PROVIDERS.includes(provider)) throw new Error('unknown provider ' + provider);
+      const p = providerNamed(provider);
       const name = String(model ?? '').trim();
-      if (!name && provider !== 'local') throw new Error('model required');
-      const url = String(baseUrl).trim();
-      checkBaseUrl(url, provider);
+      if (!name && p.modelRequired) throw new Error('model required');
+      // A third-party provider's address is stored, so its key stays bound to that origin.
+      const url = String(baseUrl).trim() || (p.external ? p.defaultBaseUrl : '');
+      checkBaseUrl(url, p);
       const secret = String(key).trim();
       const old = id === undefined || id === null ? null : store.getModel(id);
       // A saved key is used again only for the same provider and address, so it is never sent to another host.
       const keep = !secret && !!old && old.provider === provider && old.base_url === url;
       const shared = !secret && !old ? savedKey(provider, url) : null;
-      if (provider !== 'local' && !secret && !shared && !(keep && old.key_blob)) throw new Error('key required');
+      if (p.keyRequired && !secret && !shared && !(keep && old.key_blob)) throw new Error('key required');
       let keyBlob = keep ? undefined : shared;
       if (secret) keyBlob = await keys.seal(secret);
-      return store.saveModel({ id, provider, model: name, baseUrl: url, keyBlob });
+      return store.saveModel({ id, provider, model: name, baseUrl: url, keyBlob, modelOptional: !p.modelRequired });
     },
     // What the server offers, for the pick list in Settings. Saves nothing.
     async findModels({ provider, baseUrl = '', key = '' }) {
-      if (!PROVIDERS.includes(provider)) throw new Error('unknown provider ' + provider);
+      const p = providerNamed(provider);
       const address = String(baseUrl).trim();
-      checkBaseUrl(address, provider);
+      checkBaseUrl(address, p);
       let secret = String(key).trim();
       const blob = secret ? null : savedKey(provider, address);
       if (blob) secret = await keys.open(Buffer.from(blob));
-      if (provider !== 'local' && !secret) return { needsKey: true };
+      if (p.keyRequired && !secret) return { needsKey: true };
       return { models: await list({ provider, baseUrl: address, key: secret }) };
+    },
+    async listProviders() {
+      const providers = registry.list('provider').map(({ name, impl }) => (
+        { id: name, label: impl.label, defaultBaseUrl: impl.defaultBaseUrl, automatic: !impl.modelRequired }));
+      return { providers, problems: [...problems] };
     },
     async getTheme() { return store.getSetting('theme') || 'system'; },
     async setTheme({ theme }) {

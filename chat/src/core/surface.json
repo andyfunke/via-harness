@@ -14,6 +14,7 @@
   "getProject",
   "getTheme",
   "listModels",
+  "listProviders",
   "pickFiles",
   "removeProjectFile",
   "renameFolder",

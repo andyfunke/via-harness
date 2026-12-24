@@ -290,7 +290,7 @@ function openStore(dataDir, now = Date.now) {
       const provider = String(model.provider ?? '').trim();
       const name = String(model.model ?? '').trim();
       // A local server may be left on Automatic (an empty name).
-      if (!provider || (!name && provider !== 'local')) throw new Error('provider and model required');
+      if (!provider || (!name && provider !== 'local' && !model.modelOptional)) throw new Error('provider and model required');
       const baseUrl = String(model.baseUrl ?? '').trim();
 
       if (model.id !== undefined && model.id !== null) {

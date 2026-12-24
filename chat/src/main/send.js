@@ -5,7 +5,7 @@ const path = require('path');
 const realClock = { now: () => Date.now(), mono: () => performance.now() };
 const fileBlock = (name, text) => `<file name="${name}">\n${text}\n</file>`;
 
-function createSender({ store, stream, keys, emit, filesDir, clock = realClock, resolve }) {
+function createSender({ store, stream, keys, emit, filesDir, clock = realClock, resolve, needsResolve = (name) => name === 'local' }) {
   fs.mkdirSync(filesDir, { recursive: true });
   const active = new Map(); // messageId -> { chatId, controller, text, finished }
 
@@ -137,7 +137,7 @@ function createSender({ store, stream, keys, emit, filesDir, clock = realClock, 
     try {
       const start = (to) => stream(to, request, reply.controller.signal, onText, onThought);
       // A local server can have switched models since the chat began: ask it what to use now.
-      call = conn.provider !== 'local' || !resolve ? Promise.resolve(start(conn))
+      call = !needsResolve(conn.provider) || !resolve ? Promise.resolve(start(conn))
         : resolve(conn).then((model) => {
           if (reply.finished) return new Promise(() => {}); // stopped while asking
           if (model) save(messageId, { model_label: conn.provider + '/' + model });

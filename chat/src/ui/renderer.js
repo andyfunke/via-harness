@@ -6,14 +6,9 @@
   const fmt = window.viaFormat;
   const md = window.markdownit({ html: false, linkify: false }).disable('image');
 
-  const DEFAULT_URL = {
-    anthropic: 'https://api.anthropic.com',
-    openai: 'https://api.openai.com/v1',
-    gemini: 'https://generativelanguage.googleapis.com/v1beta',
-    local: 'http://127.0.0.1:1234/v1',
-  };
 
   const state = {
+    providers: [],          // from listProviders
     tree: { chatFolders: [], projectFolders: [], projects: [], chats: [] },
     view: 'chat',           // chat | project | settings
     chatId: null,
@@ -723,6 +718,7 @@
   // ---- settings and models -------------------------------------------------
 
   async function openSettings() {
+    if (!state.providers.length) await loadProviders();
     showView('settings');
     await loadModels();
     findModels($t('model-input').value);
@@ -774,9 +770,16 @@
     }
   }
 
+  async function loadProviders() {
+    const r = await call('listProviders');
+    state.providers = r.providers;
+    fillSelect($t('provider-select'), r.providers.map((p) => ({ value: p.id, label: p.label })), r.providers[0] ? r.providers[0].id : '');
+    if (r.problems.length) showError(r.problems.join(' '));
+  }
+  const providerNow = () => state.providers.find((p) => p.id === $t('provider-select').value);
+
   function setProviderPlaceholder() {
-    const provider = $t('provider-select').value;
-    $t('baseurl-input').placeholder = DEFAULT_URL[provider] || '';
+    $t('baseurl-input').placeholder = providerNow()?.defaultBaseUrl || '';
   }
 
   function loadModelIntoForm(m) {
@@ -792,7 +795,7 @@
 
   function clearModelForm() {
     state.editingModelId = null;
-    $t('provider-select').value = 'anthropic';
+    $t('provider-select').value = state.providers[0]?.id || '';
     $t('baseurl-input').value = '';
     $t('key-input').value = '';
     document.getElementById('settings-status').textContent = '';
@@ -814,7 +817,7 @@
   async function findModels(wanted) {
     const seq = ++state.findSeq;
     const provider = $t('provider-select').value;
-    const local = provider === 'local';
+    const local = !!providerNow()?.automatic;
     const automatic = { value: '', label: 'Automatic (whatever the server has loaded)' };
     // While asking, and when the server cannot be asked, the saved choice is kept.
     const kept = wanted ? [{ value: wanted, label: wanted }] : [];
@@ -1042,7 +1045,7 @@
 
   wire();
   setEmpty();
-  setProviderPlaceholder();
+  run(() => loadProviders().then(setProviderPlaceholder));
   run(loadTree);
   background(loadModels);
   background(async () => { $t('theme-select').value = await call('getTheme'); });

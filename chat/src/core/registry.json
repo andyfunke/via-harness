@@ -41,7 +41,7 @@
    "kind": "part",
    "slug": "src/core/surface.json",
    "owner": "core",
-   "revision": "bbca1f5cd1b70beb368310d9a91cf7c4ae4feb1076555208d93bb5e1ae8287ea"
+   "revision": "af48ab5a101abc45e0faec6c0a3a1185fbcc9ab2339915d58838799ed4874fdf"
   },
   {
    "key": "via:2a022cb1278274a59dfc",
@@ -104,7 +104,7 @@
    "kind": "part",
    "slug": "src/main/api.js",
    "owner": "core",
-   "revision": "68939fe79341ec2ae62a92c64748a46c57b92a94e9fed5703b661d071bc63ecb"
+   "revision": "b176c353f536e2bcf7ed343481169eb12d1a5a73ebcc062debcb21027f93cac6"
   },
   {
    "key": "via:89d51b781a564952b3c6",
@@ -321,14 +321,14 @@
    "kind": "part",
    "slug": "src/main/send.js",
    "owner": "core",
-   "revision": "4eabe6ad8ba37bb0c6877d337b38099ff16ba4811f74f70cd5f687be32662ebe"
+   "revision": "dbbd86bdd6086ba6a10b180867b3fc2ecd0f53987bd58ccd256bf28906e85134"
   },
   {
    "key": "via:2c7fceb544e84d64e479",
    "kind": "part",
    "slug": "src/main/store.js",
    "owner": "core",
-   "revision": "de1853bd1574cebfaede6756aed6be44d4de6aa36f4af399494623ab4cdd3007"
+   "revision": "5148110085eb5dc956e3bef1b21a30af042b32250ea8dc80bf5115750c99cbf5"
   },
   {
    "key": "via:739f3546608796bee2a7",
@@ -342,14 +342,14 @@
    "kind": "part",
    "slug": "src/ui/index.html",
    "owner": "core",
-   "revision": "275f39cab555c49c3babb788fba05184140bfa4d7d4e3eca9d011432b0ed4367"
+   "revision": "52b0a5f9c039e50aa7121a8bbd1fe8f856d803fae06f435c97963fafcf892dd0"
   },
   {
    "key": "via:5d58a305880eef5ab41e",
    "kind": "part",
    "slug": "src/ui/renderer.js",
    "owner": "core",
-   "revision": "c234a757a0bfcb288819bd03b4410756ea4434b05a10e4e650a0ba9b53ff93d2"
+   "revision": "f0182dd9bb8303ea032b164d456c5285cf81de79e6ef7f15126f8f4e98aef74d"
   },
   {
    "key": "via:1d2be022aa5f13765bde",
