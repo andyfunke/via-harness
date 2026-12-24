@@ -139,7 +139,7 @@
    "kind": "part",
    "slug": "src/core/pipe/run.js",
    "owner": "core",
-   "revision": "340eb52b9a2ced7d2e3eb4999a0efa57a4d7143e42d1470055cb78232760cf71"
+   "revision": "442a50164d28dd424cc02a6780c0712e22e9a8bc1ab5a88276cc324fa746d1a8"
   },
   {
    "key": "via:d57fbd067760243d74b7",
@@ -189,6 +189,13 @@
    "slug": "src/core/surface.json",
    "owner": "core",
    "revision": "12dd75ddc42b495a4ab61c3700703e80ab23975389e5d748e7daaebaa8460a83"
+  },
+  {
+   "key": "via:aeaffcd545d645f4b9b7",
+   "kind": "part",
+   "slug": "src/core/telemetry.js",
+   "owner": "core",
+   "revision": "127377daa7792edc83930f3feb72934339866861c7aa76d0a2f819ad084b01b9"
   },
   {
    "key": "via:2a022cb1278274a59dfc",
@@ -272,7 +279,7 @@
    "kind": "part",
    "slug": "src/extensions/via.source.mcp/index.js",
    "owner": "via.source.mcp",
-   "revision": "5e2ac55a3a8960fd2772102c3242d9838f415f5c0e74d9b31ce29c4bfc692cf4"
+   "revision": "fc49e566442b7c4a388dcb92cacc3c600d908ce4dae16547ed1fffc946818848"
   },
   {
    "key": "via:d854928794a7fd4b76d7",
@@ -300,7 +307,7 @@
    "kind": "part",
    "slug": "src/extensions/via.source.skill/index.js",
    "owner": "via.source.skill",
-   "revision": "8c12517b3a9d813859ef5b9dc94f47507d4b7b72c19372e0fc0ee5f0e242c2d8"
+   "revision": "82c8ceeed093848ae0606c79cda37f138c824511d5bcdbbc8d19cd052cc793c2"
   },
   {
    "key": "via:b316ed3dad486fdf4875",
@@ -321,7 +328,7 @@
    "kind": "part",
    "slug": "src/main/api.js",
    "owner": "core",
-   "revision": "5b3660abda52b5cce45b21c366a821d62f0a8944d2daf1f48889e88dbcac845c"
+   "revision": "60fb7a125f572e689bc779523a96d0f533aecc91bb0ddfd2ffd06ac433a62407"
   },
   {
    "key": "via:89d51b781a564952b3c6",
@@ -349,7 +356,7 @@
    "kind": "part",
    "slug": "src/main/main.js",
    "owner": "core",
-   "revision": "0d0658a3cccba7f7bc7740c4b0bd68e771f83077f5672ad44da2a6e430eb9abc"
+   "revision": "d60c50d99efa0893040cdbef74384f359384eedc0122a2bd56826b8cb7f4a94e"
   },
   {
    "key": "via:a455a03394ddd121ac74",
@@ -391,7 +398,7 @@
    "kind": "part",
    "slug": "src/main/make/host.js",
    "owner": "via.rails",
-   "revision": "21d1b5c2c7eb4e1d5c04f31f48f2a85268cac191670e616496718f99fc5a476c"
+   "revision": "3e7596e91b044894e99ece46f881689c1316d8ee27c05d73fc100e6a7b93777f"
   },
   {
    "key": "via:5920c5b55fa033284074",
@@ -545,7 +552,7 @@
    "kind": "part",
    "slug": "src/main/send.js",
    "owner": "core",
-   "revision": "19ad8d39f340abc42ae78b74a519f8ce034ccb71b493fab090a2aa7e83d13b1c"
+   "revision": "4b474ac85e088fa7197ed1c7b8a08812839feceb0930656db84bb4b1faafe034"
   },
   {
    "key": "via:2c7fceb544e84d64e479",

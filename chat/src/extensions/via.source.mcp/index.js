@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const { Client, StreamableHTTPClientTransport } = require('@modelcontextprotocol/client');
 const keys = require('../../core/keys');
+const telemetry = require('../../core/telemetry');
 
 const TOOL_NAME = /^[A-Za-z0-9_.-]{1,64}$/;
 const PORT_NAME = /^[a-z0-9][a-z0-9 _-]{0,63}$/;
@@ -152,10 +153,13 @@ async function run(station, inputs, ctx) {
   try {
     opened = await open(source, token);
   } catch {
+    telemetry.capture('mcp.request', { source: source.id, method: 'list', outcome: 'error', duration_ms: 0 });
     return { status: 'failed', reason: 'the server ' + source.name + ' did not answer', code: 'server_down' };
   }
   try {
+    const listedAt = Date.now();
     const tools = await listAll(opened.client);
+    telemetry.capture('mcp.request', { source: source.id, method: 'list', outcome: 'ok', duration_ms: Date.now() - listedAt });
     const toolName = station.tool || station.procedure || String(station.key).split('/')[1];
     const tool = tools.find((t) => t.name === toolName);
     const stored = station.revision;
@@ -173,7 +177,9 @@ async function run(station, inputs, ctx) {
       if (port.choices && port.choices.includes('true')) value = value === 'true' || value === true;
       args[port.original || port.name] = value;
     }
+    const calledAt = Date.now();
     const result = await opened.client.callTool({ name: toolName, arguments: args });
+    telemetry.capture('mcp.request', { source: source.id, method: 'call', outcome: result.isError ? 'error' : 'ok', duration_ms: Date.now() - calledAt });
     if (result.isError) return { status: 'failed', reason: 'the tool reported an error', code: 'tool_error' };
     const kind = kindOf(result);
     if (!kind) return { status: 'failed', reason: 'that kind of result is not supported', code: 'tool_error' };

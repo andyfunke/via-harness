@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const install = require('./install');
 const { runInBox, stopJob, pythonCommand } = require('../../main/make/sandbox');
+const telemetry = require('../../core/telemetry');
 
 function stations(source) {
   const manifest = typeof source.manifest === 'object' && source.manifest
@@ -107,8 +108,13 @@ async function run(station, inputs, ctx) {
   if (ctx.signal) {
     ctx.signal.addEventListener('abort', () => { stopJob({ box, distro, jobId }); });
   }
+  const ranAt = Date.now();
   const ran = await runInBox({
     box, distro, jobDir, jobDirWsl: jobDir, jobId, roBinds: [skillDir], command, env: {}, timeoutMs: 120000, clean: true,
+  });
+  telemetry.capture('script.exec', {
+    source: source.id, station: station.id || station.key, outcome: ran.timedOut ? 'timeout' : ran.exit === 0 ? 'ok' : 'error',
+    exit: Number.isSafeInteger(ran.exit) ? ran.exit : null, duration_ms: Date.now() - ranAt,
   });
   if (ctx.signal && ctx.signal.aborted) return { status: 'failed', reason: 'stopped', code: 'stopped' };
   if (ran.timedOut) return { status: 'failed', reason: 'the script timed out', code: 'script_exit' };

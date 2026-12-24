@@ -25,6 +25,20 @@ app.whenReady().then(async () => {
   fs.mkdirSync(dataDir, { recursive: true });
   const store = openStore(dataDir);
   store.markInterrupted();
+  const keys = makeKeys(safeStorage);
+  const telemetry = require('../core/telemetry');
+  await telemetry.init(store, {
+    secrets: async () => {
+      const out = [];
+      for (const model of store.listModels()) {
+        if (model.key_blob) out.push(await keys.open(Buffer.from(model.key_blob)));
+      }
+      for (const source of store.listSources()) {
+        if (source.secret_blob) out.push(await keys.open(Buffer.from(source.secret_blob)));
+      }
+      return out;
+    },
+  });
   // The page's colours follow this through prefers-color-scheme, and so does the Windows title bar.
   const applyTheme = (theme) => { nativeTheme.themeSource = theme; };
   applyTheme(store.getSetting('theme') || 'system');
@@ -37,7 +51,7 @@ app.whenReady().then(async () => {
   const problems = [];
   let ready = Promise.resolve();
   const api = createApi({
-    store, keys: makeKeys(safeStorage), dialog, clipboard, applyTheme, problems,
+    store, keys, dialog, clipboard, applyTheme, problems,
     emit: (value) => { if (!win.isDestroyed()) win.webContents.send('via-event', value); },
   });
   ipcMain.handle('via', async (event, method, args) => {

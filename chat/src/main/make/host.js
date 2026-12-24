@@ -4,6 +4,8 @@ const { callModel } = require('./model');
 const { positions } = require('./patrons');
 const { LIMITS } = require('./limits');
 const { makeRecord, rawSave } = require('./telemetry');
+const telemetry = require('../../core/telemetry');
+const crypto = require('crypto');
 
 function makeHost({ conn, call = callModel, specText, cards, direction = () => '', emit = () => {}, limits = LIMITS, library = positions, contextLength, rawDir = null, work = null, bornDoc = '', run = null, python = 'python3', to = null, bornScript = null, runSuite = null, reportScript = null }) {
   let calls = 0, stored = 0;
@@ -35,7 +37,19 @@ function makeHost({ conn, call = callModel, specText, cards, direction = () => '
         address: frame.address, ticket: frame.ticket, revision: frame.revision, promptChars: req.system.length + user.length, replyChars: r.text.length,
         contextLimit: contextLength || null, stopReason: r.stop || (r.cut ? 'length' : null),
         ...(rawDir ? { promptSha: rawSave(rawDir, `SYSTEM:\n${req.system}\n\nUSER:\n${user}`), replySha: rawSave(rawDir, r.text) } : {}) };
-      const finish = (ended, refusal = null) => { records.push(makeRecord({ ...rec, ended, refusal })); };
+      const finish = (ended, refusal = null) => {
+        records.push(makeRecord({ ...rec, ended, refusal }));
+        const outcome = ended === 'cut off' ? 'cut' : ended;
+        const sha = (text) => crypto.createHash('sha256').update(String(text || '')).digest('hex');
+        telemetry.capture('engine.call', {
+          step: code, attempt: attempt + 1, model: conn.model || 'automatic', outcome,
+          duration_ms: (rec.endMs || 0) - (rec.startMs || 0),
+          input_tokens: r.usage ? r.usage.input : null, output_tokens: r.usage ? r.usage.output : null,
+          prompt_sha256: rec.promptSha && rec.promptSha !== 'not reported' ? rec.promptSha : sha(`SYSTEM:\n${req.system}\n\nUSER:\n${user}`),
+          reply_sha256: rec.replySha && rec.replySha !== 'not reported' ? rec.replySha : sha(r.text),
+          prompt: `SYSTEM:\n${req.system}\n\nUSER:\n${user}`, reply: r.text || '',
+        });
+      };
       log.push({ position: code, call: calls, ms: r.ms, tokens_in: r.usage ? r.usage.input : null, tokens_out: r.usage ? r.usage.output : null, tps: r.tps ?? null, stop: r.stop, cut: !!r.cut });
       emit({ kind: 'model-call', position: code, call: calls, stop: r.stop, ms: r.ms, usage: r.usage });
       if (r.stop === 'user' || r.stop === 'engine' || info.signal.aborted) {

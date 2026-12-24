@@ -5,6 +5,8 @@ const { lower } = require('./lower');
 const { asText } = require('./values');
 const install = require('../../extensions/via.source.skill/install');
 const registry = require('../registry');
+const telemetry = require('../telemetry');
+const crypto = require('crypto');
 if (!registry.get('source', 'skill')) {
   registry.register('source', 'via.source.skill', 'skill', require('../../extensions/via.source.skill'));
 }
@@ -32,7 +34,36 @@ function stationOn(station, source) {
   return true;
 }
 
+function pipeRevision(pipe) {
+  return crypto.createHash('sha256').update(JSON.stringify(pipe)).digest('hex');
+}
+
+function nodeReason(node) {
+  if (node.status === 'settled') return 'none';
+  const text = String(node.reason || '');
+  if (text.includes('switched off')) return 'switched_off';
+  if (text.includes('did not answer')) return 'server_down';
+  if (text.includes('changed')) return 'changed';
+  if (text.includes('not allowed')) return 'not_allowed';
+  if (text.includes('sandbox')) return 'no_box';
+  if (text.includes('adapter') || text.includes('no adapter')) return 'adapter_refused';
+  if (text === 'stopped') return 'stopped';
+  if (node.op === 'mcp.tool') return 'tool_error';
+  if (node.op === 'skill.script') return 'script_exit';
+  if (text.includes('stopped')) return 'model_stopped';
+  if (node.to === 'model') return 'bad_reply';
+  return 'none';
+}
+
 async function runPipe(opts) {
+  const revision = pipeRevision(opts.pipe || {});
+  telemetry.capture('pipe.run', { run: opts.runId, pipe_revision: revision, outcome: 'started' });
+  const result = await runPipeBody(opts);
+  telemetry.capture('pipe.run', { run: opts.runId, pipe_revision: revision, outcome: result.status === 'done' ? 'done' : 'held' });
+  return result;
+}
+
+async function runPipeBody(opts) {
   const {
     pipe, stations, sources, store, objects, dataDir, runId, conn, call, resolve, signal, onNode,
   } = opts;
@@ -57,6 +88,19 @@ async function runPipe(opts) {
   const push = (node) => {
     const ref = writeNode(objects, node);
     nodes.push(ref);
+    if (node.op === 'pipe.adapt') {
+      telemetry.capture('pipe.adapter', { run: runId, route: node.route || 'R000', adapter: node.adapter || 'A00', outcome: node.status === 'settled' ? 'settled' : 'failed' });
+    } else if (node.op !== 'pipe.spec') {
+      const station = stations.get(node.station) || {};
+      const ports = (station.ports || []).map((p) => p.id).join('/');
+      telemetry.capture('pipe.node', {
+        run: runId, step: node.step, station: node.station, ports: ports || 'none',
+        attempt: Number(String(node.step).split('#')[1]) || 1, node: ref,
+        outcome: node.status === 'settled' ? 'settled' : node.status === 'refused' ? 'refused' : 'failed',
+        reason: nodeReason(node), duration_ms: (node.ended_ms || 0) - (node.started_ms || 0),
+        input_tokens: null, output_tokens: null, prompt: node.prompt || '', reply: node.reply || '',
+      });
+    }
     if (onNode) onNode(ref, node);
     return ref;
   };
@@ -95,7 +139,7 @@ async function runPipe(opts) {
             push({
               sg: 'node', op: 'pipe.adapt', step: step.id + '.adapt', to: 'code', scope: 'ROOT', status: 'settled',
               from: [{ step: sid, node: null }], in: [], out: [], station: step.station, station_revision: station.revision,
-              started_ms: Date.now(), ended_ms: Date.now(), reason: null,
+              started_ms: Date.now(), ended_ms: Date.now(), reason: null, adapter: found.id, route: 'R000',
             });
           }
           gathered.push(next);
