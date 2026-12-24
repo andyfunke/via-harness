@@ -24,7 +24,7 @@ const rootTestgen = {
     const d = buildDir(ctx, 'ROOT');
     const written = files.map((x) => writeInside(d, x.path, x.text));
     ctx.rootWritten = true;
-    return { value: 'tests written', files: written };
+    return { value: 'tests written', files: written.map(ctx.to || ((p) => p)) };
   },
 };
 
@@ -57,7 +57,7 @@ const testgen = {
     if (f.scope === 'ROOT') return rootTestgen.fill(files, f, ctx);
     const d = buildDir(ctx, epochOf(f, ctx));
     const written = files.map((x) => writeInside(d, x.path, x.text));
-    return { value: 'tests written', files: written };
+    return { value: 'tests written', files: written.map(ctx.to || ((p) => p)) };
   },
 };
 
@@ -128,7 +128,7 @@ const lowerCode = {
   fill: (files, f, ctx) => {
     const d = buildDir(ctx, epochOf(f, ctx));
     const written = files.map((x) => writeInside(path.join(d, 'src'), x.path, x.text));
-    return { value: { files: srcFiles(d) }, files: written };
+    return { value: { files: srcFiles(d) }, files: written.map(ctx.to || ((p) => p)) };
   },
 };
 
