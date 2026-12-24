@@ -1,0 +1,9 @@
+{
+ "id": "via.reader.basic",
+ "version": "1.0.0",
+ "title": "Text, PDF and images",
+ "port": "reader",
+ "portMajor": 1,
+ "main": "index.js",
+ "permissions": []
+}

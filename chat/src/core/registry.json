@@ -100,6 +100,20 @@
    "revision": "adf48a211e8d2ef0416342f28db69f152e7a8db2250373aff8a31428baf7345e"
   },
   {
+   "key": "via:e732c2ab171a6d295a2d",
+   "kind": "part",
+   "slug": "src/extensions/via.reader.basic/index.js",
+   "owner": "via.reader.basic",
+   "revision": "7b1a97904c449eff568fdeecc049518b41d4936a52c0e7de5643ed7c11ee0606"
+  },
+  {
+   "key": "via:c0bd66c0b121cafbca09",
+   "kind": "part",
+   "slug": "src/extensions/via.reader.basic/via-extension.json",
+   "owner": "via.reader.basic",
+   "revision": "e80d4a999bca70559286f5c321d48b7e441414e59490540b2bc19d938cdb9022"
+  },
+  {
    "key": "via:bd0e834d5edb7ab03f70",
    "kind": "part",
    "slug": "src/main/api.js",
@@ -111,7 +125,7 @@
    "kind": "part",
    "slug": "src/main/attach.js",
    "owner": "core",
-   "revision": "3fa9c6cefe34ad6b04d00962e473c551610e8bc14dc1ae3dbc1e03aaeef7a4fa"
+   "revision": "6823cc6a3e749f10dc1d89159f703ab1b3506037884b17e3030cc7d61f1db59c"
   },
   {
    "key": "via:f0976fd0bf6404f276a3",
