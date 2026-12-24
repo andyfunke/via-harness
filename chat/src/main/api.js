@@ -7,6 +7,9 @@ require('./providers'); // registers the bundled providers
 if (!registry.get('source', 'skill')) {
   registry.register('source', 'via.source.skill', 'skill', require('../extensions/via.source.skill'));
 }
+if (!registry.get('source', 'mcp')) {
+  registry.register('source', 'via.source.mcp', 'mcp', require('../extensions/via.source.mcp'));
+}
 
 const groups = ['folders', 'projects', 'chats', 'sending', 'models', 'settings', 'panels', 'sources', 'pipes']
   .map((name) => require('../core/commands/' + name));

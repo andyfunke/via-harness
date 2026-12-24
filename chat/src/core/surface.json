@@ -245,6 +245,7 @@
   "tree"
  ],
  "dependencies": [
+  "@modelcontextprotocol/client",
   "markdown-it",
   "pdfjs-dist"
  ]

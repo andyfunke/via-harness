@@ -1,0 +1,9 @@
+{
+  "id": "via.source.mcp",
+  "version": "1.0.0",
+  "title": "MCP servers",
+  "port": "source",
+  "portMajor": 1,
+  "main": "index.js",
+  "permissions": []
+}

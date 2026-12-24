@@ -69,7 +69,7 @@
    "kind": "part",
    "slug": "src/core/commands/sources.js",
    "owner": "core",
-   "revision": "77ca964e512993ad4a812e60e1077217fedaf37b816ad933581398d4aef1b103"
+   "revision": "06e0a4788c833e2b950635099cc7b6afad0a96bf5c0493c7b4f1d7a411f03ce3"
   },
   {
    "key": "via:737a7fcffdb710d5133d",
@@ -139,7 +139,7 @@
    "kind": "part",
    "slug": "src/core/pipe/run.js",
    "owner": "core",
-   "revision": "0ce0ab38184b5f9c9e6246eb120dbd007e8e955ad1a4b25a58fae2670747fe5f"
+   "revision": "340eb52b9a2ced7d2e3eb4999a0efa57a4d7143e42d1470055cb78232760cf71"
   },
   {
    "key": "via:d57fbd067760243d74b7",
@@ -188,7 +188,7 @@
    "kind": "part",
    "slug": "src/core/surface.json",
    "owner": "core",
-   "revision": "78f5eec6fe897fb80a549884e506bb7769a2e35b1f08d0260b40744a2426caf4"
+   "revision": "12dd75ddc42b495a4ab61c3700703e80ab23975389e5d748e7daaebaa8460a83"
   },
   {
    "key": "via:2a022cb1278274a59dfc",
@@ -268,6 +268,20 @@
    "revision": "e80d4a999bca70559286f5c321d48b7e441414e59490540b2bc19d938cdb9022"
   },
   {
+   "key": "via:a69686fdec85edfb1c37",
+   "kind": "part",
+   "slug": "src/extensions/via.source.mcp/index.js",
+   "owner": "via.source.mcp",
+   "revision": "5e2ac55a3a8960fd2772102c3242d9838f415f5c0e74d9b31ce29c4bfc692cf4"
+  },
+  {
+   "key": "via:d854928794a7fd4b76d7",
+   "kind": "part",
+   "slug": "src/extensions/via.source.mcp/via-extension.json",
+   "owner": "via.source.mcp",
+   "revision": "424c943d97576e115760667f3498b54b71308a940997b3ebede79690ec9b59fe"
+  },
+  {
    "key": "via:1d70045c868547897065",
    "kind": "part",
    "slug": "src/extensions/via.source.skill/args.js",
@@ -307,7 +321,7 @@
    "kind": "part",
    "slug": "src/main/api.js",
    "owner": "core",
-   "revision": "aa37487bb9a194275a05c9010bdbb140224703812d4c2c17766323ef5139e70a"
+   "revision": "5b3660abda52b5cce45b21c366a821d62f0a8944d2daf1f48889e88dbcac845c"
   },
   {
    "key": "via:89d51b781a564952b3c6",

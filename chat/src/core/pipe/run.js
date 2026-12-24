@@ -1,4 +1,3 @@
-const keys = require('../keys');
 const graph = require('./graph');
 const adapters = require('./adapters');
 const prompt = require('./prompt');
@@ -8,6 +7,9 @@ const install = require('../../extensions/via.source.skill/install');
 const registry = require('../registry');
 if (!registry.get('source', 'skill')) {
   registry.register('source', 'via.source.skill', 'skill', require('../../extensions/via.source.skill'));
+}
+if (!registry.get('source', 'mcp')) {
+  registry.register('source', 'via.source.mcp', 'mcp', require('../../extensions/via.source.mcp'));
 }
 
 function slugOf(step) {
@@ -203,7 +205,7 @@ async function runPipe(opts) {
       const impl = registry.get('source', kind);
       const started = Date.now();
       const result = await impl.run(station, inputs, {
-        source, store, keys, objects, dataDir, runId, step: step.id, attempt: 1, signal,
+        source, store, keys: opts.keys, objects, dataDir, runId, step: step.id, attempt: 1, signal,
       });
       const outRefs = [];
       if (result.status === 'settled') {

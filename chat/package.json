@@ -15,8 +15,8 @@
     "verify": "node scripts/verify.js",
     "dist": "electron-builder --publish never"
   },
-  "dependencies": { "markdown-it": "15.2.1", "pdfjs-dist": "6.5.438" },
-  "devDependencies": { "@playwright/test": "1.66.1", "electron": "45.8.2", "electron-builder": "26.18.0" },
+  "dependencies": { "@modelcontextprotocol/client": "2.6.0", "markdown-it": "15.2.1", "pdfjs-dist": "6.5.438" },
+  "devDependencies": { "@modelcontextprotocol/server-everything": "2.5.0", "@playwright/test": "1.66.1", "electron": "45.8.2", "electron-builder": "26.18.0" },
   "build": {
     "appId": "com.viachat.app",
     "productName": "Via",

@@ -1,6 +1,7 @@
 const path = require('path');
 const install = require('../../extensions/via.source.skill/install');
 const skill = require('../../extensions/via.source.skill');
+const mcp = require('../../extensions/via.source.mcp');
 const graph = require('../pipe/graph');
 const { runPipe } = require('../pipe/run');
 const { openObjects } = require('../pipe/objects');
@@ -43,15 +44,29 @@ module.exports = (ctx) => {
       return { ...preview, previewId };
     },
 
-    async previewMcp() {
-      throw new Error('MCP is not built yet');
+    async previewMcp({ name, url, token }) {
+      const preview = await mcp.inspect(url, token || '', name);
+      const previewId = previewSeq++;
+      previews.set(previewId, { kind: 'mcp', preview, token: token || '' });
+      return { ...preview, previewId };
     },
 
     async approveSource({ previewId }) {
       const held = previews.get(previewId);
       if (!held) throw new Error('that preview is gone');
       previews.delete(previewId);
-      if (held.kind !== 'skill') throw new Error('MCP is not built yet');
+      if (held.kind === 'mcp') {
+        const secret = held.token ? await keys.seal(held.token) : null;
+        const config = JSON.stringify({ url: held.preview.url, manifest: held.preview.manifest });
+        const id = store.addSource({
+          kind: 'mcp', name: held.preview.name, revision: held.preview.manifest.revision, config,
+          secretBlob: secret, granted: JSON.stringify([]),
+        });
+        for (const station of held.preview.manifest.stations) {
+          store.addStation({ sourceId: id, name: station.key, manifest: JSON.stringify(station) });
+        }
+        return id;
+      }
       const added = install.add(held.preview, store.dataDir);
       const granted = held.preview.scripts.length ? ['run:scripts'] : [];
       const config = JSON.stringify({ revision: added.revision, manifest: held.preview.manifest, dir: added.path });
@@ -111,7 +126,7 @@ module.exports = (ctx) => {
     async tryStation({ stationId, inputs }) {
       const row = store.getStation(stationId);
       const source = store.getSource(row.source_id);
-      const station = { ...JSON.parse(row.manifest), key: row.name, enabled: row.enabled === 1, sourceEnabled: source.enabled === 1 };
+      const station = { ...JSON.parse(row.manifest), key: row.name, stationRowId: row.id, enabled: row.enabled === 1, sourceEnabled: source.enabled === 1 };
       const stations = stationsMap(store);
       stations.set(station.key, station);
       const pipe = { name: 'try', steps: [{ id: 's1', station: station.key, inputs: inputs || {} }] };
@@ -129,7 +144,13 @@ module.exports = (ctx) => {
       store.updateRun(runId, { status: result.status, reason: result.reason, nodes: JSON.stringify(result.nodes), ended_ms: Date.now() });
       if (result.status === 'done') {
         const manifest = JSON.parse(row.manifest);
-        for (const port of manifest.ports) port.origin = 'proven';
+        const produced = result.outputs.s1 || {};
+        for (const port of manifest.ports) {
+          port.origin = 'proven';
+          if (port.direction === 'out' && produced[port.name] && produced[port.name].type) {
+            port.type = produced[port.name].type;
+          }
+        }
         store.setStationManifest(stationId, JSON.stringify(manifest));
       }
       return { status: result.status === 'done' ? 'settled' : result.status, outputs: result.outputs.s1 || {}, reason: result.reason };

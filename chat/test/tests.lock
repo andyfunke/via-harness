@@ -50,6 +50,7 @@ cb3bebec5029f840a64c750451a91c1c63ab650471f06a728a7998d2397c31d4  test/unit/make
 9b6ccbd1e72212317c3cdfdd15f76c152577298683fc0b7cac3a485abdeaddb7  test/unit/make-runreport.test.js
 3d76676f3b9e6f88cf29d801aacf637727e58022eceff34eb5c354c17956ada1  test/unit/make-sandbox.test.js
 f9d73ad8912ad6404735f818061927e3e08d46748074d73302ee717adec2dde3  test/unit/make-telemetry.test.js
+a93c07b8ff935326ee2f94dcd23748043ef5dba8c364af6b6808b505d2c6016e  test/unit/mcp.test.js
 429a2b30a772cd395649bc3f410d9b0f1c83168ddd8f86276800a1fbaec2cf23  test/unit/models.test.js
 ddd0b93fa9c0e27f941a1f6e5fb184ff480789b63120f591fccb1ffe67bcef7f  test/unit/pipe-adapters.test.js
 a5357f65d3d0246e88427d5f14ddd851120615e71d58cd7d1d0afdcdbf55b4d6  test/unit/pipe-graph.test.js
