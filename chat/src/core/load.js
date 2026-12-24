@@ -6,6 +6,9 @@ const registry = require('./registry');
 const { revision, fileSha } = require('./keys');
 const ports = require('./ports.json');
 const { brokerProvider } = require('./broker');
+require('../main/attach'); // registers the bundled readers, which no extension may override
+
+const MAX_READER_MB = 10;
 
 const MAX_MAIN_BYTES = 256 * 1024;
 const ID = /^[a-z0-9]+(\.[a-z0-9-]+)+$/;
@@ -45,11 +48,53 @@ function checkProvider(manifest, grant) {
   if (!origin || !grant.includes('net:' + origin)) throw new Error(`${manifest.id} has a default address it did not ask for`);
 }
 
+function checkReader(manifest) {
+  const list = manifest.extensions;
+  if (!Array.isArray(list) || !list.length || !list.every((e) => typeof e === 'string' && /^\.[a-z0-9]+$/.test(e))) {
+    throw new Error(`${manifest.id} must name the file extensions it reads, such as ".md"`);
+  }
+  const taken = registry.list('reader').flatMap((r) => (r.impl.extensions === '*' ? [] : r.impl.extensions));
+  const clash = list.find((e) => taken.includes(e));
+  if (clash) throw new Error(`${manifest.id} claims ${clash}, which already has a reader`);
+}
+
+function addReader(manifest, box) {
+  registry.register('reader', manifest.id, manifest.id, {
+    extensions: manifest.extensions, kind: 'text', mime: () => 'text/plain',
+    maxMB: Math.min(Number(manifest.maxMB) || 1, MAX_READER_MB),
+    async read(buffer, name) {
+      const text = await box.call('read', [name, buffer.toString('base64')]);
+      if (typeof text !== 'string') throw new Error(`${name} could not be read`);
+      return text;
+    },
+  });
+}
+
+function checkRunner(manifest) {
+  const modes = manifest.modes;
+  if (!Array.isArray(modes) || !modes.length || !modes.every((m) => typeof m === 'string' && /^[a-z]+$/.test(m))) {
+    throw new Error(`${manifest.id} must name its job modes`);
+  }
+  const taken = modes.find((m) => registry.get('runner', m));
+  if (taken) throw new Error(`${manifest.id} claims the mode ${taken}: list the runner it replaces under "disable"`);
+}
+
+function addRunner(manifest, box, grant) {
+  const { stepRunner } = require('./step-runner');
+  for (const mode of manifest.modes) registry.register('runner', manifest.id, mode, stepRunner(manifest, box, grant));
+}
+
 // How each port's extension is checked, then registered once its sandbox is open.
 const kinds = {
   provider: {
     check: checkProvider,
     add: (manifest, box, grant) => registry.register('provider', manifest.id, manifest.id, brokerProvider(manifest, box, grant)),
+  },
+  reader: { check: checkReader, add: addReader },
+  runner: { check: checkRunner, add: addRunner },
+  panel: {
+    check: () => {},
+    add: (manifest, box, grant) => registry.register('panel', manifest.id, manifest.id, { title: String(manifest.title || manifest.id), box, grant }),
   },
 };
 

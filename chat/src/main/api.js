@@ -5,7 +5,7 @@ const { createSender } = require('./send');
 const registry = require('../core/registry');
 require('./providers'); // registers the bundled providers
 
-const groups = ['folders', 'projects', 'chats', 'sending', 'models', 'settings']
+const groups = ['folders', 'projects', 'chats', 'sending', 'models', 'settings', 'panels']
   .map((name) => require('../core/commands/' + name));
 
 function createApi({ store, keys, dialog, clipboard, emit, stream = require('./providers').stream, clock, applyTheme = () => {}, resolve, problems = [] }) {

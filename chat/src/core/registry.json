@@ -30,6 +30,13 @@
    "revision": "0abf8d99d41e7b560455f8f75401d47846361461ff3f437d0041ca61da1b613a"
   },
   {
+   "key": "via:a51a5a24df4cfe48a991",
+   "kind": "part",
+   "slug": "src/core/commands/panels.js",
+   "owner": "core",
+   "revision": "dbacf56ef7a0cedafd1f2ea0f225024cbc7b1e85871a0879ba48ffbb1a5303dc"
+  },
+  {
    "key": "via:cba95bff58fb5f792e39",
    "kind": "part",
    "slug": "src/core/commands/projects.js",
@@ -69,7 +76,7 @@
    "kind": "part",
    "slug": "src/core/load.js",
    "owner": "core",
-   "revision": "4be237b4780e67c78a8436e77c1af2a2a105e41f9ea7fb1b0055cba143afbfa0"
+   "revision": "ed360cb2ca0fde994d323313c72c39294f3cabf13b72808dab3e6277ac2a4972"
   },
   {
    "key": "via:10af305c31ac5c561514",
@@ -107,11 +114,18 @@
    "revision": "ddc09f22750d08afb13339d01968350ffda6e3cfe10127ffef4690d204fcbf0c"
   },
   {
+   "key": "via:7f2a9fcdd52d8f6aeb39",
+   "kind": "part",
+   "slug": "src/core/step-runner.js",
+   "owner": "core",
+   "revision": "302f8f6b14740f3f575da0269de26c59199c8e6d95538c87a1bf7150fa334137"
+  },
+  {
    "key": "via:7c0b7a470f54637094b7",
    "kind": "part",
    "slug": "src/core/surface.json",
    "owner": "core",
-   "revision": "c040e5e5a01d1041072e5e85b680c7cc0fdf915fe65353f7478bc0d21f845602"
+   "revision": "32660e8357cf994d71fdb78e381709329266052c89180c27af06723d8a91a506"
   },
   {
    "key": "via:2a022cb1278274a59dfc",
@@ -195,7 +209,7 @@
    "kind": "part",
    "slug": "src/main/api.js",
    "owner": "core",
-   "revision": "5b1e0130c92982acabe4881e42e5fc05d11f3388a0ea8613c8a44881bee2f370"
+   "revision": "c996a92c32362bb05acd617fbbb1f7dd003517b49b1801a245acffd5fe9295b6"
   },
   {
    "key": "via:89d51b781a564952b3c6",
@@ -454,7 +468,14 @@
    "kind": "part",
    "slug": "src/ui/index.html",
    "owner": "core",
-   "revision": "d77af81eee5d61681ecc7e7d5749bab25dd542451e6995ad7d87e41aacf3df8d"
+   "revision": "816c0565fc6066689248f553e2338f75346cff7f60dd4cd16a22fe3dc3b98750"
+  },
+  {
+   "key": "via:7778945fbb6cebbdfa5a",
+   "kind": "part",
+   "slug": "src/ui/panels.js",
+   "owner": "core",
+   "revision": "5c277f024aa5b5d23f636029aca833e66a1f8d8d2c045af114cef6ff9d198b25"
   },
   {
    "key": "via:55deaecbaf14b4841b0b",
@@ -475,7 +496,7 @@
    "kind": "part",
    "slug": "src/ui/style.css",
    "owner": "core",
-   "revision": "1ca9b8b1b3e83477515fb4935e043873263a17d8cb02ca2526d837a633b636e1"
+   "revision": "157f5354fdae23399a0a86f38fd76ded72f18de1bb4a2b9636dbbb9ac37a12d1"
   },
   {
    "key": "via:8033f3453131f6d786e6",

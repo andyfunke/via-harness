@@ -331,3 +331,6 @@ button.quiet, select.quiet { border-color: transparent; background: transparent;
 
 /* Hidden until app.js has wired the window. */
 .app.booting { visibility: hidden; }
+
+.panel-table { border-collapse: collapse; }
+.panel-table th, .panel-table td { text-align: left; padding: 4px 12px 4px 0; }

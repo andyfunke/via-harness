@@ -8,6 +8,7 @@ a40443b896ae4a4115e57827d919898105b542ba92cfd9badb6c0960424789a4  test/e2e/chat.
 ec448e366559cab3490d331f1f44c49c313ed78f3f7d1fd823c15c712280dc33  test/e2e/helpers.js
 3fc6f8630eb98c7cca5e23f9aec39873d4aa7b48ca6148906456960873e7a9fa  test/e2e/keys.spec.js
 ca63cb25b6d5094a0c16341bedddf1708d85714d2cfd7355bbf467f013f1bae5  test/e2e/models.spec.js
+cfe0e604f1c6577715cc8a2504436e2309241b40d6f974c2881207a09e6dbabb  test/e2e/panel.spec.js
 b1f55c60f543fc0d883e71da6c6b676749a0301182c5f5c6d080aa3194a40172  test/e2e/project.spec.js
 84c5f23df24e034f1070dc9f8c9cc4738a34100119d0b11c4593b33534020a71  test/e2e/sandbox.spec.js
 68ae1f73ddbe8bb945342e3449f8ab3cd7a519ca9a7cbde5bc743de0eec7cfd3  test/e2e/scale.spec.js
@@ -28,6 +29,7 @@ cbb83519f6ec7c30080d0eec93fe6642878c6aac6ea79ec9d84603009b95269b  test/unit/extr
 df36b1b865d047f7e94c251e73e635831cde9874f6bb8783ee3fd7ccdc7dca80  test/unit/format.test.js
 065033301bde6006e3c8669428787c80e93aac1cdc9fa9a9857b786ec5d13e86  test/unit/keys-registry.test.js
 3054ce76d00c5ee1550947811677564aabdc07e2e8a931616d55915449933244  test/unit/keys.test.js
+72eda390653e524938cfe396e8725a898cf4822a23f7eee495111775462c9d8a  test/unit/load-ports.test.js
 5a1789e520d8a0ebee154b9042a2f1ac1b6bdb2fc2e783a8479bb7148ca7c8a3  test/unit/load.test.js
 90ad8a0d72836759a14d268dcdef244212b11b5275badb01fbb7b17fb57f54ed  test/unit/local-thinking.test.js
 449e87a88665d8c7601712beecc6c733e5e861d5f6643edb1f108cfc91e3632c  test/unit/make-adapter.test.js
@@ -51,6 +53,7 @@ c78838edf85dd329bdf071e0cb3e6c87c18ec013c9303a01854e053299b9207f  test/unit/proj
 0a7c28415748ee5ef146f6f93d18ad9ae1dd9d7a633e6ed9cb9e445781556003  test/unit/providers.test.js
 d7623647a07bfcf4aaa453949417d8fa3d17c3fb805882ee9d5608546ca063d8  test/unit/send.test.js
 0733ae3c369b13d9cddc23eb20e82e8b2165febb0b4ac950635e74b601b5f99a  test/unit/sse.test.js
+c1350fe8d400e88836edbd1d24e474c64cc7f4b4d4a52904fdcf10a8de650a8e  test/unit/step-runner.test.js
 ce90b298598d5be30cd627ad8882889588f1493fae2cb862c1ae3b9ef81dd528  test/unit/store-chats.test.js
 c129a892c78eb3bc612b61c5ab6dcf26cbbdb627b594a9126c09d64cb41113de  test/unit/store-projects.test.js
 cb1925ea29ddef70df20fe7b7a9653eed2d5edf8ea8452d2ac379f457061af92  test/unit/surface.test.js
