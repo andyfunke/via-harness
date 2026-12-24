@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Via</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">Via</div>
+    <div class="side-buttons">
+      <button type="button" data-testid="new-chat">+ New chat</button>
+      <button type="button" data-testid="new-chat-folder" title="New chat folder">+ Chat folder</button>
+      <button type="button" data-testid="new-project" title="New project">+ Project</button>
+      <button type="button" data-testid="new-project-folder" title="New project folder">+ Project folder</button>
+    </div>
+    <input type="search" data-testid="search-input" placeholder="Search chats" autocomplete="off">
+    <div class="tree" data-testid="tree"></div>
+    <div class="side-foot">
+      <button type="button" class="settings-btn" data-testid="settings-button">Settings</button>
+      <select data-testid="theme-select" aria-label="Theme">
+        <option value="system">Match system</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="banner" data-testid="error-banner" hidden></div>
+
+    <section class="view chat-view" data-view="chat">
+      <header class="chat-head">
+        <div class="chat-head-row">
+          <h1 class="chat-title" data-testid="chat-title"></h1>
+          <select data-testid="chat-folder-select" aria-label="Chat folder"></select>
+        </div>
+        <div class="chat-context muted" data-testid="chat-context"></div>
+      </header>
+
+      <div class="first-run" id="first-run" hidden>
+        <p>No model is set up yet. Add one to start chatting.</p>
+        <button type="button" class="primary" data-testid="add-model">Add a model</button>
+      </div>
+
+      <div class="messages" data-testid="messages"></div>
+
+      <footer class="footer">
+        <h2 class="greeting">What are we working on?</h2>
+        <div class="composer-box">
+          <div class="attach-list" data-testid="attach-list" hidden></div>
+          <textarea data-testid="composer" rows="2" placeholder="Message (Enter to send, Shift+Enter for a new line)"></textarea>
+          <div class="composer-row">
+            <button type="button" class="quiet" data-testid="attach-button">+ Attach</button>
+            <span class="spacer"></span>
+            <select class="quiet" data-testid="model-select" aria-label="Model"></select>
+            <button type="button" data-testid="stop-button" hidden>Stop</button>
+            <button type="button" class="primary" data-testid="send-button">Send</button>
+          </div>
+        </div>
+        <div class="footer-row">
+          <span class="total muted" data-testid="chat-total"></span>
+          <button type="button" class="quiet" data-testid="retry-button" hidden>Retry</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="view" data-view="project" hidden>
+      <h1>Project</h1>
+      <div class="form">
+        <label>Name <input type="text" data-testid="project-name"></label>
+        <label>Project folder
+          <select data-testid="project-folder-select"></select>
+        </label>
+        <label>Instructions (sent with every message in this project's chats)
+          <textarea data-testid="project-instructions" rows="6"></textarea>
+        </label>
+        <div class="row-buttons">
+          <button type="button" class="primary" data-testid="project-save">Save project</button>
+          <button type="button" data-testid="project-add-file">Add files</button>
+          <button type="button" data-testid="project-new-chat">New chat in project</button>
+          <span class="muted" id="project-status"></span>
+        </div>
+      </div>
+      <h2>Files</h2>
+      <div class="project-files" id="project-files"></div>
+    </section>
+
+    <section class="view" data-view="settings" hidden>
+      <h1>Settings</h1>
+      <h2>Saved models</h2>
+      <div class="model-list" id="model-list"></div>
+      <div class="row-buttons">
+        <button type="button" data-testid="model-new">New model</button>
+      </div>
+      <h2>Model</h2>
+      <div class="form">
+        <label>Provider
+          <select data-testid="provider-select">
+            <option value="anthropic">Anthropic</option>
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="local">Local server (OpenAI-compatible)</option>
+          </select>
+        </label>
+        <label>Base URL (blank uses the provider's default)
+          <input type="text" data-testid="baseurl-input" autocomplete="off">
+        </label>
+        <label>API key (stored encrypted; blank keeps the saved key)
+          <input type="password" data-testid="key-input" autocomplete="off">
+        </label>
+        <label>Model
+          <select data-testid="model-input" disabled></select>
+        </label>
+        <div class="row-buttons">
+          <span class="muted" data-testid="model-status"></span>
+          <button type="button" data-testid="model-refresh">Try again</button>
+        </div>
+        <div class="row-buttons">
+          <button type="button" class="primary" data-testid="save-model" disabled>Save model</button>
+          <span class="muted" id="settings-status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="../../node_modules/markdown-it/dist/browser/markdown-it.umd.min.js"></script>
+<script src="format.js"></script>
+<script src="renderer.js"></script>
+</body></html>

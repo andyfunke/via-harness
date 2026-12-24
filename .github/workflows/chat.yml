@@ -1,0 +1,52 @@
+name: chat
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+jobs:
+  app:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, arch: x64 }
+          - { os: macos-latest, arch: arm64 }
+          - { os: macos-15-intel, arch: x64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults: { run: { working-directory: chat } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: npm ci
+      - run: npm run verify
+      - run: npm run verify   # a second run catches flaky tests
+      - run: npm run dist -- --${{ matrix.arch }}
+      - name: Test installed app (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist/*.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Via.exe | Select-Object -First 1
+          if (-not $exe) { throw 'Via.exe not installed' }
+          $env:VIA_EXECUTABLE = $exe.FullName
+          npm run test:e2e
+      - name: Test installed app (Mac)
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach dist/*.dmg -mountpoint /tmp/viadmg -nobrowse
+          cp -R /tmp/viadmg/Via.app /Applications/
+          hdiutil detach /tmp/viadmg
+          codesign --verify --deep --strict /Applications/Via.app
+          VIA_EXECUTABLE=/Applications/Via.app/Contents/MacOS/Via npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: via-${{ matrix.os }}
+          path: |
+            chat/dist/*.exe
+            chat/dist/*.dmg
+            chat/report.*
+            chat/shots/*.png
+          retention-days: 3

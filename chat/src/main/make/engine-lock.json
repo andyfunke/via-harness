@@ -1,0 +1,83 @@
+{
+ "repo": "andyfunke/chiron-constellation",
+ "commit": "268f0c48540962cf535b1c8712e3d8015c94a543",
+ "root": "skills/chiron-constellation",
+ "files": {
+  "SKILL.md": {
+   "sha256": "883e35a61726044bb79322887c9f6f397f0c3b0538f7f386474085d9cb2372be",
+   "bytes": 5312
+  },
+  "doctrine/authority.md": {
+   "sha256": "00af18e20a35af70318c2e225288e9a9aa1b809f65ef279d2e0355c860167e1b",
+   "bytes": 912
+  },
+  "doctrine/build.md": {
+   "sha256": "d7892162728f1043f1f1000d41f89dfe25989a3dc6b9b0bd8f298d1159f7ed5d",
+   "bytes": 1553
+  },
+  "doctrine/index.json": {
+   "sha256": "dac221a84f632f0c225ee39db75dcab7e00c5ea97457873b90ac3a5603d8c1f2",
+   "bytes": 2711
+  },
+  "doctrine/judging.md": {
+   "sha256": "d13ce45961bde88b76d2b111538f6bb18be88f50d5fe3db928c3c86c05952a87",
+   "bytes": 385
+  },
+  "doctrine/records.md": {
+   "sha256": "0294a93c18c254817c6c9b2fa492c2c0ec5d931aa807cf6b1beb216d77340ea1",
+   "bytes": 1580
+  },
+  "doctrine/release.md": {
+   "sha256": "273d5b870e350b32df1e2288f1fa4e84b67512eb8d97b2d6fb8c2c1205e0104c",
+   "bytes": 1428
+  },
+  "doctrine/tests.md": {
+   "sha256": "5bee98904bb8951434686ae6186a156569b7859f74dd59a5befc39d226a8cd47",
+   "bytes": 846
+  },
+  "references/INSTALL.md": {
+   "sha256": "cd2d88d74589f35e3cdb3205e03561d8e8be959ed7296b9f97181cd35678c3c3",
+   "bytes": 8031
+  },
+  "references/compendium-index.json": {
+   "sha256": "8db77f867b537b394a3afc507c5c2fe015986201f162a644942d7155880c5ecb",
+   "bytes": 33659
+  },
+  "references/constellation-lock.json": {
+   "sha256": "eb224378b557a51e160b96a1a5cce78c6c5a56397ae72938c5af2403da2f9aac",
+   "bytes": 33904
+  },
+  "references/construction-loop.md": {
+   "sha256": "7a000edba652ec3a9e8e26e8f6d128990af45a00f3ffd173140c11f6ebf160d0",
+   "bytes": 7875
+  },
+  "references/host-binding.md": {
+   "sha256": "cec7f60489d4fd85334418ff2b3c73af8bba35755ffa816eb81865ca55bcfd34",
+   "bytes": 4468
+  },
+  "references/pantheon-rail.json": {
+   "sha256": "a3444dae25a8f0b61fd947dba6458b9434f09afd0c2354c831e14748672f206b",
+   "bytes": 67147
+  },
+  "references/rail-execution.md": {
+   "sha256": "464e1eaa5aa4e159cc834ad20c58217abd8afc41cf3710c5dd2789d90aa5f774",
+   "bytes": 9386
+  },
+  "references/rail-validation.json": {
+   "sha256": "61562f9166fe6d731b5c7644d6f0a36a84582231be81ede87693f6d3780f2398",
+   "bytes": 285
+  },
+  "references/universe-template.json": {
+   "sha256": "1b2b538e6b1509046635a7adb73010a3e1c89058552577e6576111311f0eb2fa",
+   "bytes": 6585
+  },
+  "scripts/convergence.py": {
+   "sha256": "721506f29649374c859ab8e13761a321f45cce62f904f7db1af7625e37a13393",
+   "bytes": 3089
+  },
+  "scripts/dispatch.py": {
+   "sha256": "63d438dc6095736ca935e979e4f3313a386776d5c9d1987bbf5351bd04f079df",
+   "bytes": 11164
+  }
+ }
+}

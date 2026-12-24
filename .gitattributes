@@ -1,0 +1,4 @@
+*.cmd text eol=crlf
+*.py text eol=lf
+worker text eol=lf
+examiner text eol=lf
