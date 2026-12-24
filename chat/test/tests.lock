@@ -33,6 +33,7 @@ df36b1b865d047f7e94c251e73e635831cde9874f6bb8783ee3fd7ccdc7dca80  test/unit/form
 72eda390653e524938cfe396e8725a898cf4822a23f7eee495111775462c9d8a  test/unit/load-ports.test.js
 5a1789e520d8a0ebee154b9042a2f1ac1b6bdb2fc2e783a8479bb7148ca7c8a3  test/unit/load.test.js
 90ad8a0d72836759a14d268dcdef244212b11b5275badb01fbb7b17fb57f54ed  test/unit/local-thinking.test.js
+e77b6061fb8bf017ae956d64db71fd86e6e22b4730a01fd7e2ed03880eaabd81  test/unit/lower.test.js
 449e87a88665d8c7601712beecc6c733e5e861d5f6643edb1f108cfc91e3632c  test/unit/make-adapter.test.js
 07c9955d598c5da7b71346bdf6ad7cbeea0ecf2a276b1d99627d8a59ea26f587  test/unit/make-environment.test.js
 e439b2bbaeca67c0b6b81b5414ded36e9d3a736791998a931302e11deff4ab53  test/unit/make-files-positions.test.js

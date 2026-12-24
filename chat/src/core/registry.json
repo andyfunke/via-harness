@@ -100,6 +100,13 @@
    "revision": "2e28a60fbbb0ea5bc436d759c114478cb448bf9e9a9c6bba6e30b7952f622c97"
   },
   {
+   "key": "via:ec2bcbbd93b3f6506e64",
+   "kind": "part",
+   "slug": "src/core/pipe/lower.js",
+   "owner": "core",
+   "revision": "38bad36a7b2ebbb401a80b8ff9601f97265df5395238f088ccca7920a8e96829"
+  },
+  {
    "key": "via:7abf0c53171eb07fd62c",
    "kind": "part",
    "slug": "src/core/pipe/objects.js",
