@@ -14,6 +14,10 @@ CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY, chat_id INTEGER NOT 
 CREATE TABLE IF NOT EXISTS attachments(id INTEGER PRIMARY KEY, message_id INTEGER NOT NULL REFERENCES messages(id) ON DELETE CASCADE, name TEXT NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('text','image','pdf')), mime TEXT NOT NULL, size INTEGER NOT NULL, sha256 TEXT NOT NULL, text TEXT);
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 INSERT OR IGNORE INTO meta VALUES ('schema_version','1');
+CREATE TABLE IF NOT EXISTS sources(id INTEGER PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN ('skill','mcp')), name TEXT NOT NULL UNIQUE, revision TEXT NOT NULL, config TEXT NOT NULL, secret_blob BLOB, granted TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 1, created_ms INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS stations(id INTEGER PRIMARY KEY, source_id INTEGER NOT NULL REFERENCES sources(id) ON DELETE CASCADE, name TEXT NOT NULL, manifest TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 1, UNIQUE(source_id, name));
+CREATE TABLE IF NOT EXISTS pipes(id INTEGER PRIMARY KEY, name TEXT NOT NULL, body TEXT NOT NULL, revision TEXT NOT NULL, created_ms INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS runs(id INTEGER PRIMARY KEY, pipe_id INTEGER, pipe_revision TEXT NOT NULL, status TEXT NOT NULL, reason TEXT, nodes TEXT NOT NULL, started_ms INTEGER NOT NULL, ended_ms INTEGER);
 `;
 
 const DEFAULT_TITLE = 'New chat';
@@ -350,7 +354,52 @@ function openStore(dataDir, now = Date.now) {
     // A reply left streaming when the app stopped becomes interrupted.
     markInterrupted() {
       db.prepare("UPDATE messages SET status = 'interrupted' WHERE status = 'streaming'").run();
+      db.prepare("UPDATE runs SET status = 'held', reason = 'Via stopped' WHERE status = 'running'").run();
     },
+
+    addSource({ kind, name, revision, config, secretBlob = null, granted, enabled = 1 }) {
+      const result = db.prepare('INSERT INTO sources(kind, name, revision, config, secret_blob, granted, enabled, created_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run(kind, name, revision, config, secretBlob, granted, enabled, now());
+      return Number(result.lastInsertRowid);
+    },
+    listSources() { return all('SELECT * FROM sources ORDER BY id'); },
+    getSource(id) { return row('sources', id); },
+    removeSource(id) { remove('sources', id); },
+    setSourceEnabled(id, enabled) { row('sources', id); db.prepare('UPDATE sources SET enabled = ? WHERE id = ?').run(enabled ? 1 : 0, id); },
+    addStation({ sourceId, name, manifest, enabled = 1 }) {
+      const result = db.prepare('INSERT INTO stations(source_id, name, manifest, enabled) VALUES (?, ?, ?, ?)').run(sourceId, name, manifest, enabled);
+      return Number(result.lastInsertRowid);
+    },
+    listStations(sourceId) { return all('SELECT * FROM stations WHERE source_id = ? ORDER BY id', sourceId); },
+    getStation(id) { return row('stations', id); },
+    setStationEnabled(id, enabled) { row('stations', id); db.prepare('UPDATE stations SET enabled = ? WHERE id = ?').run(enabled ? 1 : 0, id); },
+    setStationManifest(id, manifest) { row('stations', id); db.prepare('UPDATE stations SET manifest = ? WHERE id = ?').run(manifest, id); },
+    savePipe({ id, name, body, revision }) {
+      if (id) {
+        row('pipes', id);
+        db.prepare('UPDATE pipes SET name = ?, body = ?, revision = ? WHERE id = ?').run(name, body, revision, id);
+        return id;
+      }
+      const result = db.prepare('INSERT INTO pipes(name, body, revision, created_ms) VALUES (?, ?, ?, ?)').run(name, body, revision, now());
+      return Number(result.lastInsertRowid);
+    },
+    listPipes() { return all('SELECT * FROM pipes ORDER BY id'); },
+    getPipe(id) { return row('pipes', id); },
+    deletePipe(id) { remove('pipes', id); },
+    addRun({ pipeId, pipeRevision, status, reason = null, nodes }) {
+      const result = db.prepare('INSERT INTO runs(pipe_id, pipe_revision, status, reason, nodes, started_ms) VALUES (?, ?, ?, ?, ?, ?)').run(pipeId, pipeRevision, status, reason, nodes, now());
+      return Number(result.lastInsertRowid);
+    },
+    updateRun(id, fields) {
+      row('runs', id);
+      const allowed = ['status', 'reason', 'nodes', 'ended_ms'];
+      const sets = {};
+      for (const key of Object.keys(fields || {})) {
+        if (!allowed.includes(key)) throw new Error('unknown field: ' + key);
+        sets[key] = fields[key];
+      }
+      update('runs', id, sets);
+    },
+    getRun(id) { return row('runs', id); },
 
     // Case-insensitive search of chat titles and non-replaced message text.
     search(query) {

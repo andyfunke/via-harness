@@ -32,4 +32,4 @@ The installers are not signed. Windows: More info, then Run anyway. Mac: open on
 
 ## Extending
 
-Via stays small on purpose. To add a provider, a file reader, your own rails or a panel without editing Via, see [docs/EXTENDING.md](../docs/EXTENDING.md) and the sample in [examples/my-harness](../examples/my-harness/).
+Via stays small on purpose. To add a provider, a file reader, your own rails or a panel without editing Via, see [docs/EXTENDING.md](../docs/EXTENDING.md) and the sample in [examples/my-harness](../examples/my-harness/). Skills, MCP servers and pipes are in [docs/SKILLS.md](../docs/SKILLS.md).

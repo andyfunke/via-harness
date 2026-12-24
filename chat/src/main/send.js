@@ -1,6 +1,8 @@
 // Saves a message, calls the provider, and records the reply with its timing and token counts.
 const fs = require('fs');
 const path = require('path');
+const { connection: buildConnection } = require('./connection');
+const telemetry = require('../core/telemetry');
 
 const realClock = { now: () => Date.now(), mono: () => performance.now() };
 const fileBlock = (name, text) => `<file name="${name}">\n${text}\n</file>`;
@@ -21,10 +23,7 @@ function createSender({ store, stream, keys, emit, filesDir, clock = realClock, 
   }
 
   async function connection(chat) {
-    const model = chat.model_id != null ? store.getModel(chat.model_id) : store.defaultModel();
-    if (!model) throw new Error('Add a model in Settings first');
-    const key = model.key_blob ? await keys.open(Buffer.from(model.key_blob)) : '';
-    return { provider: model.provider, model: model.model, baseUrl: model.base_url, key };
+    return buildConnection({ store, keys }, chat);
   }
 
   function userParts(message) {
@@ -105,9 +104,21 @@ function createSender({ store, stream, keys, emit, filesDir, clock = realClock, 
       if (reply.finished) return;
       reply.finished = true;
       active.delete(messageId);
+      const cut = fields.cut === true;
+      const savedFields = { ...fields };
+      delete savedFields.cut;
       try {
-        save(messageId, { text: reply.text, finished_ms: clock.now(), ...fields });
+        save(messageId, { text: reply.text, finished_ms: clock.now(), ...savedFields });
       } finally {
+        const saved = (() => { try { return store.getChat(chatId).messages.find((m) => m.id === messageId); } catch { return null; } })();
+        const outcome = cut ? 'cut' : fields.status === 'done' ? 'done' : fields.status === 'stopped' ? 'stopped' : 'error';
+        telemetry.capture('chat.call', {
+          chat: chatId, message: messageId, provider: conn.provider, model: conn.model || 'automatic',
+          outcome, ttft_ms: saved && saved.ttft_ms, gen_ms: fields.gen_ms ?? (saved && saved.gen_ms),
+          input_tokens: fields.input_tokens ?? null, output_tokens: fields.output_tokens ?? null,
+          reasoning_tokens: fields.reasoning_tokens ?? null,
+          prompt: JSON.stringify(request), reply: reply.text || fields.error || '',
+        });
         emit({ type: 'done', chatId, messageId });
       }
     };
@@ -121,6 +132,7 @@ function createSender({ store, stream, keys, emit, filesDir, clock = realClock, 
       const limit = `Stopped at the length limit${usage ? ` (${usage.output} tokens)` : ''} before the model finished. ` +
         'Press Retry, or ask for something shorter.';
       finish({
+        cut: !!cut,
         ...(cut ? { status: 'error', error: limit } : { status: 'done' }),
         gen_ms: hiddenThinking || firstText === null ? null : Math.round(lastPiece - start),
         input_tokens: usage ? usage.input : null,

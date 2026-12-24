@@ -1,4 +1,4 @@
-const tables = { provider: new Map(), reader: new Map(), runner: new Map(), panel: new Map() };
+const tables = { provider: new Map(), reader: new Map(), runner: new Map(), panel: new Map(), source: new Map() };
 const disabled = new Set();
 function register(port, extension, name, impl) {
   const old = tables[port].get(name);

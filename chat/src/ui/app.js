@@ -163,6 +163,8 @@ bridge.onEvent(onEvent);
 setInterval(updateWaiting, 1000);
 
 wire();
+wireSources();
+wirePipes();
 // The window is shown only once it is wired, so nothing can be clicked before it answers.
 document.querySelector('.app').classList.remove('booting');
 setEmpty();

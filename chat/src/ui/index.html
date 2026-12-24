@@ -15,6 +15,8 @@
     <input type="search" data-testid="search-input" placeholder="Search chats" autocomplete="off">
     <div class="tree" data-testid="tree"></div>
     <div class="side-foot">
+      <button type="button" data-testid="sources-button">Skills and tools</button>
+      <button type="button" data-testid="pipes-button">Pipes</button>
       <button type="button" class="settings-btn" data-testid="settings-button">Settings</button>
       <select data-testid="theme-select" aria-label="Theme">
         <option value="system">Match system</option>
@@ -84,6 +86,45 @@
       <div class="project-files" id="project-files"></div>
     </section>
 
+    <section class="view" data-view="sources" hidden>
+      <h1>Skills and tools</h1>
+      <div class="row-buttons">
+        <button type="button" data-testid="add-skill">Add a skill</button>
+      </div>
+      <div class="form">
+        <label>Server name <input type="text" data-testid="mcp-name" autocomplete="off"></label>
+        <label>Server address <input type="text" data-testid="mcp-url" autocomplete="off"></label>
+        <label>Token <input type="password" data-testid="mcp-token" autocomplete="off"></label>
+        <button type="button" data-testid="mcp-check">Check the server</button>
+      </div>
+      <div data-testid="add-preview" hidden>
+        <div id="add-preview-words"></div>
+        <button type="button" class="primary" data-testid="add-approve">Add it</button>
+        <button type="button" data-testid="add-cancel">Cancel</button>
+      </div>
+      <div data-testid="source-list"></div>
+      <div data-testid="try-panel" hidden>
+        <div id="try-inputs"></div>
+        <button type="button" data-testid="try-run">Try</button>
+        <div data-testid="try-result"></div>
+      </div>
+      <label id="box-distro-row" hidden>WSL distro <input type="text" data-testid="box-distro"></label>
+    </section>
+
+    <section class="view" data-view="pipes" hidden>
+      <h1>Pipes</h1>
+      <label>Name <input type="text" data-testid="pipe-name"></label>
+      <div id="pipe-steps"></div>
+      <button type="button" data-testid="pipe-add-step">Add a step</button>
+      <div class="row-buttons">
+        <button type="button" class="primary" data-testid="pipe-save">Save</button>
+        <button type="button" data-testid="pipe-run">Run</button>
+        <button type="button" data-testid="pipe-stop">Stop</button>
+      </div>
+      <div data-testid="run-nodes"></div>
+      <div data-testid="pipe-list"></div>
+    </section>
+
     <section class="view" data-view="settings" hidden>
       <h1>Settings</h1>
       <h2>Saved models</h2>
@@ -124,6 +165,8 @@
 <script src="chat.js"></script>
 <script src="project.js"></script>
 <script src="settings.js"></script>
+<script src="sources.js"></script>
+<script src="pipes.js"></script>
 <script src="app.js"></script>
 <script src="panels.js"></script>
 </body></html>
