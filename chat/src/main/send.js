@@ -1,6 +1,7 @@
 // Saves a message, calls the provider, and records the reply with its timing and token counts.
 const fs = require('fs');
 const path = require('path');
+const { connection: buildConnection } = require('./connection');
 
 const realClock = { now: () => Date.now(), mono: () => performance.now() };
 const fileBlock = (name, text) => `<file name="${name}">\n${text}\n</file>`;
@@ -21,10 +22,7 @@ function createSender({ store, stream, keys, emit, filesDir, clock = realClock, 
   }
 
   async function connection(chat) {
-    const model = chat.model_id != null ? store.getModel(chat.model_id) : store.defaultModel();
-    if (!model) throw new Error('Add a model in Settings first');
-    const key = model.key_blob ? await keys.open(Buffer.from(model.key_blob)) : '';
-    return { provider: model.provider, model: model.model, baseUrl: model.base_url, key };
+    return buildConnection({ store, keys }, chat);
   }
 
   function userParts(message) {

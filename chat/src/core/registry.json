@@ -121,6 +121,13 @@
    "revision": "bbe4370e42616108d1487613a1a77c537d0454edc9cde3d064be338e0f869eed"
   },
   {
+   "key": "via:6b8a8ba91c44de10212a",
+   "kind": "part",
+   "slug": "src/core/pipe/run.js",
+   "owner": "core",
+   "revision": "4ac78a3bf03295d694d5cb4b6c881095c20d9c2433ebee81d64d0ff680122a9a"
+  },
+  {
    "key": "via:d57fbd067760243d74b7",
    "kind": "part",
    "slug": "src/core/pipe/values.js",
@@ -294,6 +301,13 @@
    "slug": "src/main/attach.js",
    "owner": "core",
    "revision": "6823cc6a3e749f10dc1d89159f703ab1b3506037884b17e3030cc7d61f1db59c"
+  },
+  {
+   "key": "via:6247ee96c58c8399d7de",
+   "kind": "part",
+   "slug": "src/main/connection.js",
+   "owner": "core",
+   "revision": "8c5b39573aba6fd46fc42eabeaa0229023eaf3afcf24254eb34ff3ed59497433"
   },
   {
    "key": "via:f0976fd0bf6404f276a3",
@@ -503,7 +517,7 @@
    "kind": "part",
    "slug": "src/main/send.js",
    "owner": "core",
-   "revision": "dbbd86bdd6086ba6a10b180867b3fc2ecd0f53987bd58ccd256bf28906e85134"
+   "revision": "19ad8d39f340abc42ae78b74a519f8ce034ccb71b493fab090a2aa7e83d13b1c"
   },
   {
    "key": "via:2c7fceb544e84d64e479",
