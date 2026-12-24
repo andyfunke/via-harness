@@ -107,6 +107,7 @@
  ],
  "env": [
   "VIA_BOX",
+  "VIA_HARNESS",
   "VIA_HOME",
   "VIA_MAKE_JOB",
   "VIA_PYTHON"

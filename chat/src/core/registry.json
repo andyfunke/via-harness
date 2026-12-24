@@ -2,6 +2,13 @@
  "scheme": "ecta:v1",
  "entries": [
   {
+   "key": "via:9dd8ac41b8b3a2bcd621",
+   "kind": "part",
+   "slug": "src/core/broker.js",
+   "owner": "core",
+   "revision": "54e408c4cf549b25b4721c4bc951f2c63a0811e036be0aa3188f24c929ae3998"
+  },
+  {
    "key": "via:6f69db8b351c48e63b56",
    "kind": "part",
    "slug": "src/core/commands/chats.js",
@@ -58,6 +65,13 @@
    "revision": "df168e18dc3d26beb25c59116786596dbe3e2c4363a4f933a29138f63ff042ff"
   },
   {
+   "key": "via:d8caa77bf90e62091c4a",
+   "kind": "part",
+   "slug": "src/core/load.js",
+   "owner": "core",
+   "revision": "4be237b4780e67c78a8436e77c1af2a2a105e41f9ea7fb1b0055cba143afbfa0"
+  },
+  {
    "key": "via:10af305c31ac5c561514",
    "kind": "part",
    "slug": "src/core/openai-wire.js",
@@ -86,11 +100,18 @@
    "revision": "4a33321e364ed1d09646b4242e9866df4f1c9b941430bf76d72581758939f911"
   },
   {
+   "key": "via:ce26eabbfdb26c0aee44",
+   "kind": "part",
+   "slug": "src/core/sandbox-host.js",
+   "owner": "core",
+   "revision": "ddc09f22750d08afb13339d01968350ffda6e3cfe10127ffef4690d204fcbf0c"
+  },
+  {
    "key": "via:7c0b7a470f54637094b7",
    "kind": "part",
    "slug": "src/core/surface.json",
    "owner": "core",
-   "revision": "af48ab5a101abc45e0faec6c0a3a1185fbcc9ab2339915d58838799ed4874fdf"
+   "revision": "c040e5e5a01d1041072e5e85b680c7cc0fdf915fe65353f7478bc0d21f845602"
   },
   {
    "key": "via:2a022cb1278274a59dfc",
@@ -195,7 +216,7 @@
    "kind": "part",
    "slug": "src/main/main.js",
    "owner": "core",
-   "revision": "398d11d8a3285a4d587d01718aba1e850b0edc909752b8b9c98a4be3ed7150de"
+   "revision": "0d0658a3cccba7f7bc7740c4b0bd68e771f83077f5672ad44da2a6e430eb9abc"
   },
   {
    "key": "via:a455a03394ddd121ac74",
