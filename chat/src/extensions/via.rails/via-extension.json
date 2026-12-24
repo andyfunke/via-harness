@@ -1,0 +1,9 @@
+{
+ "id": "via.rails",
+ "version": "1.0.0",
+ "title": "Via's rails",
+ "port": "runner",
+ "portMajor": 1,
+ "main": "../../main/make/job.js",
+ "permissions": []
+}

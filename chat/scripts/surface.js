@@ -21,7 +21,7 @@ function current() {
     commands, tables,
     events: found(/emit\(\{ type: '(\w+)'/g, js),
     env: found(/process\.env\.(VIA_\w+)/g, js),
-    jobModes: [...new Set([...found(/job\.mode === '(\w+)'/g, js), 'make'])].sort(),
+    jobModes: Object.keys(require('../src/main/make/job').modes).sort(),
     providers: (require('../src/main/providers'), require('../src/core/registry').list('provider').map((e) => e.name).sort()),
     positions: Object.keys(require('../src/main/make/patrons').positions).sort(),
     testIds: found(/data-testid="([\w-]+)"/g, [path.join(src, 'ui', 'index.html')]),

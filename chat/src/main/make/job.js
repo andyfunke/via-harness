@@ -10,6 +10,7 @@ const { startEngine, engineCommand } = require('./line');
 const { boxedLaunch, runInBox } = require('./sandbox');
 const { toWsl } = require('./files');
 const { buildRunReport } = require('./runreport');
+const registry = require('../../core/registry');
 const { makeHost } = require('./host');
 const { streamFor } = require('./adapter');
 const { collectEnvironment, echoCheck } = require('./environment');
@@ -107,47 +108,55 @@ async function runEngine(job, conn, deps, { call, contextOf, baseUrl }) {
   return out;
 }
 
-async function runJob(file, deps = {}) {
-  const job = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const dir = path.dirname(file);
+// What every mode that talks to the local model starts from.
+function setup(job, deps) {
   const resolveModel = deps.resolveModel || ((c) => providers.resolveLocal(c));
   const contextOf = deps.contextOf || contextOfDefault;
   const call = deps.call || callModel;
   const baseUrl = job.baseUrl || 'http://127.0.0.1:1234/v1';
   const conn = { provider: 'local', flavor: job.flavor || 'lmstudio', model: '', baseUrl, key: '' };
-  let result;
-  try {
-    if (job.mode === 'probe') {
-      result = await (deps.probe || probe)({});
-      if (result.ok && result.lm && result.lm.model) {
-        conn.model = await resolveModel(conn);
-        const s = await call({ conn, system: '', user: 'Reply with the word ok.', maxTokens: 50, wallMs: 120000 });
-        result.stream = { ok: !s.error && !s.stop && /ok/i.test(s.text), usage: s.usage, ms: s.ms, tps: s.tps ?? null, error: s.error || s.stop || null };
-        const schema = { type: 'object', properties: { pick: { type: 'string', enum: ['a', 'b', 'c'] } }, required: ['pick'], additionalProperties: false };
-        const c = await call({ conn, system: '', user: 'Pick b. Reply as JSON.', maxTokens: 600, schema, wallMs: 120000 });
-        let value = null;
-        try { value = JSON.parse(c.text).pick; } catch { /* not JSON */ }
-        result.schema = { ok: ['a', 'b', 'c'].includes(value), value, usage: c.usage, error: c.error || c.stop || null };
-      }
-    } else if (job.mode === 'package') {
-      const p = await (deps.ensurePackage || ensurePackageDefault)(job);
-      result = { ok: true, ...p };
-    } else if (job.mode === 'engine') {
-      conn.model = await resolveModel(conn);
-      result = await runEngine(job, conn, deps, { call, contextOf, baseUrl });
-    } else {
-      conn.model = await resolveModel(conn);
-      const contextLength = job.contextLength || await contextOf(baseUrl);
-      result = await (deps.runMake || runMake)({
-        specPath: job.specPath, jobDir: job.jobDir, conn, box: job.box || 'wsl', distro: job.distro, contextLength,
-        viaCommit: job.viaCommit || null, emit: () => {}, call, python: job.python,
-      });
-    }
-  } catch (e) {
-    result = { ok: false, status: 'held', gate: 'error', reason: e.message };
+  return { resolveModel, contextOf, call, baseUrl, conn };
+}
+
+async function probeMode(job, deps) {
+  const { resolveModel, call, conn } = setup(job, deps);
+  const result = await (deps.probe || probe)({});
+  if (result.ok && result.lm && result.lm.model) {
+    conn.model = await resolveModel(conn);
+    const s = await call({ conn, system: '', user: 'Reply with the word ok.', maxTokens: 50, wallMs: 120000 });
+    result.stream = { ok: !s.error && !s.stop && /ok/i.test(s.text), usage: s.usage, ms: s.ms, tps: s.tps ?? null, error: s.error || s.stop || null };
+    const schema = { type: 'object', properties: { pick: { type: 'string', enum: ['a', 'b', 'c'] } }, required: ['pick'], additionalProperties: false };
+    const c = await call({ conn, system: '', user: 'Pick b. Reply as JSON.', maxTokens: 600, schema, wallMs: 120000 });
+    let value = null;
+    try { value = JSON.parse(c.text).pick; } catch { /* not JSON */ }
+    result.schema = { ok: ['a', 'b', 'c'].includes(value), value, usage: c.usage, error: c.error || c.stop || null };
   }
-  fs.writeFileSync(path.join(dir, 'result.json'), JSON.stringify(result, null, 2));
   return result;
 }
 
-module.exports = { runJob };
+async function packageMode(job, deps) {
+  const p = await (deps.ensurePackage || ensurePackageDefault)(job);
+  return { ok: true, ...p };
+}
+
+async function engineMode(job, deps) {
+  const { resolveModel, contextOf, call, baseUrl, conn } = setup(job, deps);
+  conn.model = await resolveModel(conn);
+  return runEngine(job, conn, deps, { call, contextOf, baseUrl });
+}
+
+async function makeMode(job, deps) {
+  const { resolveModel, contextOf, call, baseUrl, conn } = setup(job, deps);
+  conn.model = await resolveModel(conn);
+  const contextLength = job.contextLength || await contextOf(baseUrl);
+  return (deps.runMake || runMake)({
+    specPath: job.specPath, jobDir: job.jobDir, conn, box: job.box || 'wsl', distro: job.distro, contextLength,
+    viaCommit: job.viaCommit || null, emit: () => {}, call, python: job.python,
+  });
+}
+
+// The job modes, registered on the runner port. A harness can turn these off and supply its own.
+const modes = { probe: probeMode, package: packageMode, engine: engineMode, make: makeMode };
+for (const [name, run] of Object.entries(modes)) registry.register('runner', 'via.rails', name, run);
+
+module.exports = { runJob: require('../../core/run').runJob, modes };

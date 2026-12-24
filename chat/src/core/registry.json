@@ -37,6 +37,13 @@
    "revision": "574222dff04b6ad8adb018062b32a4e3822dc8bd2e4e6dc6de5ad9656db4e428"
   },
   {
+   "key": "via:96d5be42066b3893bf4a",
+   "kind": "part",
+   "slug": "src/core/run.js",
+   "owner": "core",
+   "revision": "4a33321e364ed1d09646b4242e9866df4f1c9b941430bf76d72581758939f911"
+  },
+  {
    "key": "via:7c0b7a470f54637094b7",
    "kind": "part",
    "slug": "src/core/surface.json",
@@ -98,6 +105,13 @@
    "slug": "src/extensions/via.provider.openai/via-extension.json",
    "owner": "via.provider.openai",
    "revision": "adf48a211e8d2ef0416342f28db69f152e7a8db2250373aff8a31428baf7345e"
+  },
+  {
+   "key": "via:233ec7c7d879351214df",
+   "kind": "part",
+   "slug": "src/extensions/via.rails/via-extension.json",
+   "owner": "via.rails",
+   "revision": "e249470892b4a5f13d98cf528a3b4a1cdf3155c6370653d7c46ed80c5ff3d48b"
   },
   {
    "key": "via:e732c2ab171a6d295a2d",
@@ -188,7 +202,7 @@
    "kind": "part",
    "slug": "src/main/make/job.js",
    "owner": "via.rails",
-   "revision": "01322196e2e1d6316452d286e11acbe444b15f38f0936451251e53bd8fc961ae"
+   "revision": "a42b043681288ef837134fdd5041a991c1b2407abd0f40352683f2cf44aa5353"
   },
   {
    "key": "via:283d0b05e879285f862e",
