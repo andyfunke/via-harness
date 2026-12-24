@@ -1,0 +1,2 @@
+{"id":"sample.panel.stats","version":"1.0.0","title":"Tokens","port":"panel","portMajor":1,
+ "main":"main.js","permissions":["read:chats"]}
