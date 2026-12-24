@@ -69,7 +69,9 @@ function readArgparse(text) {
 }
 
 function readUsage(text) {
-  const line = text.split('\n').find((l) => /Usage:/i.test(l) || (/<[^>]+>|\[[A-Za-z][^\]]*\]/.test(l) && !/sys\.argv/.test(l)));
+  const lines = text.split('\n');
+  const line = lines.find((l) => /Usage:/i.test(l))
+    || lines.find((l) => (/<[^>]+>|\[[A-Za-z][^\]]*\]/.test(l) && !/sys\.argv/.test(l)));
   if (!line) return null;
   const groups = [...line.matchAll(/<([^>]+)>|\[([^\]]+)\]/g)].map((m) => (m[1] || m[2]).trim());
   if (!groups.length) return null;
