@@ -26,7 +26,7 @@ df36b1b865d047f7e94c251e73e635831cde9874f6bb8783ee3fd7ccdc7dca80  test/unit/form
 90ad8a0d72836759a14d268dcdef244212b11b5275badb01fbb7b17fb57f54ed  test/unit/local-thinking.test.js
 449e87a88665d8c7601712beecc6c733e5e861d5f6643edb1f108cfc91e3632c  test/unit/make-adapter.test.js
 07c9955d598c5da7b71346bdf6ad7cbeea0ecf2a276b1d99627d8a59ea26f587  test/unit/make-environment.test.js
-3880e8f540338b68d01c83057b06807df898b22c1b3b9921cd8e313a2d00dd88  test/unit/make-files-positions.test.js
+e439b2bbaeca67c0b6b81b5414ded36e9d3a736791998a931302e11deff4ab53  test/unit/make-files-positions.test.js
 694a86e8d7fb7293990c429c5c20af14202214871f82797ff7efe75b07bb5e85  test/unit/make-files.test.js
 cee592f29475bd95f9f9a92706c9f618f51da4ac5454f44a830ae368699945a5  test/unit/make-gates.test.js
 d424bee2c5d06e5b04b006ae96f10116d93397007825b37c59840644eb35a56d  test/unit/make-host.test.js

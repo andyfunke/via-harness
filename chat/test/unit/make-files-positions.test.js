@@ -282,3 +282,13 @@ test('a Lovelace select frame sends every requires entry together with its match
   assert.deepEqual(sent.requires, ['Testgen/ROOT/01']);
   for (const r of sent.requires) assert.deepEqual(sent.inputs[r], ref);
 });
+
+test('the files named in a writer reply are in the engine\'s own path form when the engine runs elsewhere', async () => {
+  const toEngine = (p) => '/mnt/c' + p.replace(/\\/g, '/');
+  const host = mk(async () => reply(FILES)(), { to: toEngine });
+  const r = await host(frame('megistus.testgen'));
+  assert.equal(r.reply.files.length, 2);
+  for (const f of r.reply.files) assert.ok(f.startsWith('/mnt/c'), f);
+  // the file really exists at the host's own path
+  for (const f of r.reply.files) assert.ok(fs.existsSync(f.slice('/mnt/c'.length)), f);
+});
