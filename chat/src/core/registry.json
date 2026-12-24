@@ -2,6 +2,48 @@
  "scheme": "ecta:v1",
  "entries": [
   {
+   "key": "via:6f69db8b351c48e63b56",
+   "kind": "part",
+   "slug": "src/core/commands/chats.js",
+   "owner": "core",
+   "revision": "6411b5aff45a209d498c951975ce9c0c47ceafbf7e572e507d75e083958a7b9e"
+  },
+  {
+   "key": "via:f330a175b7abda81578c",
+   "kind": "part",
+   "slug": "src/core/commands/folders.js",
+   "owner": "core",
+   "revision": "06ace949f701f5dd2c92cf5b0e0650813d7497a9eaec5b70755d99bc5336d4fd"
+  },
+  {
+   "key": "via:2a47c2c66da930af15ae",
+   "kind": "part",
+   "slug": "src/core/commands/models.js",
+   "owner": "core",
+   "revision": "0abf8d99d41e7b560455f8f75401d47846361461ff3f437d0041ca61da1b613a"
+  },
+  {
+   "key": "via:cba95bff58fb5f792e39",
+   "kind": "part",
+   "slug": "src/core/commands/projects.js",
+   "owner": "core",
+   "revision": "9990ff5b3869d0aa88b92816515889d5831a6f91e88a3c944c68d556e7fa591a"
+  },
+  {
+   "key": "via:4a3041eea40fb6bc02af",
+   "kind": "part",
+   "slug": "src/core/commands/sending.js",
+   "owner": "core",
+   "revision": "214545dd9e3702a01114adb268707ae67466cae8c8eefd44c2e44aab15d7502b"
+  },
+  {
+   "key": "via:2a1277805a61b5e8fa10",
+   "kind": "part",
+   "slug": "src/core/commands/settings.js",
+   "owner": "core",
+   "revision": "24ef0f00e1ddcfe2c3b5d3e0befbed05d03ab5537605c2f8dbf549cd6d879b2e"
+  },
+  {
    "key": "via:737a7fcffdb710d5133d",
    "kind": "part",
    "slug": "src/core/http.js",
@@ -132,7 +174,7 @@
    "kind": "part",
    "slug": "src/main/api.js",
    "owner": "core",
-   "revision": "b176c353f536e2bcf7ed343481169eb12d1a5a73ebcc062debcb21027f93cac6"
+   "revision": "5b1e0130c92982acabe4881e42e5fc05d11f3388a0ea8613c8a44881bee2f370"
   },
   {
    "key": "via:89d51b781a564952b3c6",
