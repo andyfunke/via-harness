@@ -136,7 +136,8 @@ function check(pipe, stations, opts = {}) {
           problems.push(step.id + '.' + port.name + ': not one of the choices');
         }
       } else if (spec.file) {
-        if (!spec.file.sha256 || !/^[0-9a-f]{64}$/.test(spec.file.sha256)) {
+        const hashed = spec.file.sha256 && /^[0-9a-f]{64}$/.test(spec.file.sha256);
+        if (!hashed && !spec.file.path) {
           problems.push(step.id + '.' + port.name + ': not a file');
         }
       } else if (spec.from !== undefined) {

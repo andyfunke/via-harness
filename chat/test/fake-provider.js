@@ -21,7 +21,7 @@ function startFake() {
       const send = (o) => res.write(`data: ${typeof o === 'string' ? o : JSON.stringify(o)}\n\n`);
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       const usage = !model.includes('nousage');
-      const pieces = model.includes('code') ? ['```\n', 'x = 1\n', '```'] : ['Hello ', 'from ', 'fake.'];
+      const pieces = model.includes('json') ? ['{"text":"ok"}'] : model.includes('code') ? ['```\n', 'x = 1\n', '```'] : ['Hello ', 'from ', 'fake.'];
       const gap = model.includes('slow') ? 1000 : 150;
       const anth = req.url.endsWith('/v1/messages');
       const gem = req.url.includes(':streamGenerateContent');

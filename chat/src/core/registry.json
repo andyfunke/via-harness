@@ -125,7 +125,7 @@
    "kind": "part",
    "slug": "src/core/pipe/graph.js",
    "owner": "core",
-   "revision": "2e28a60fbbb0ea5bc436d759c114478cb448bf9e9a9c6bba6e30b7952f622c97"
+   "revision": "d735432a0ca0d90142afc915dd2d286a41706d043e93eb80d7fa84a0e14d8c6d"
   },
   {
    "key": "via:ec2bcbbd93b3f6506e64",
@@ -153,7 +153,7 @@
    "kind": "part",
    "slug": "src/core/pipe/run.js",
    "owner": "core",
-   "revision": "442a50164d28dd424cc02a6780c0712e22e9a8bc1ab5a88276cc324fa746d1a8"
+   "revision": "813f0fbb5b3147ec312a0f3472e60f207b5ba1796e395f8b3cfb31a379eb625e"
   },
   {
    "key": "via:d57fbd067760243d74b7",
@@ -202,7 +202,7 @@
    "kind": "part",
    "slug": "src/core/surface.json",
    "owner": "core",
-   "revision": "16d31c9e4f37f4757b7070a5923f5280c1b4cbad9dfd72a7868ea552d82e9011"
+   "revision": "b240e58400a80537fca04cb39deba30acf9ca0c6ff782faeb846cb8d66f49b56"
   },
   {
    "key": "via:aeaffcd545d645f4b9b7",
@@ -552,7 +552,7 @@
    "kind": "part",
    "slug": "src/main/preload.js",
    "owner": "core",
-   "revision": "5b91a3b00a8d55309d78aee443c030f6b0dab6712a1d8c5ccd47eed5affbd233"
+   "revision": "ffd7a75d4e60698a18b64d70454f949d481e188890aaeec2822533d406759436"
   },
   {
    "key": "via:670c7e165da85e423778",
@@ -580,7 +580,7 @@
    "kind": "part",
    "slug": "src/ui/app.js",
    "owner": "core",
-   "revision": "02b28e76a88cb3aa023334972a9c436959c2ee0fc8b4a5d45dff51a27c0689a8"
+   "revision": "c985fe16948c24de4078a377e228d37dc19a3f68dfcb5fb30f735f458c118c11"
   },
   {
    "key": "via:1963f27deb27187e571d",
@@ -608,7 +608,7 @@
    "kind": "part",
    "slug": "src/ui/index.html",
    "owner": "core",
-   "revision": "816c0565fc6066689248f553e2338f75346cff7f60dd4cd16a22fe3dc3b98750"
+   "revision": "b4de551c9e327ca5708e738ac5b1d8fbf811fda23ee68fea74cb49e3575e420a"
   },
   {
    "key": "via:7778945fbb6cebbdfa5a",
@@ -616,6 +616,13 @@
    "slug": "src/ui/panels.js",
    "owner": "core",
    "revision": "5c277f024aa5b5d23f636029aca833e66a1f8d8d2c045af114cef6ff9d198b25"
+  },
+  {
+   "key": "via:9436631f9d64db786e62",
+   "kind": "part",
+   "slug": "src/ui/pipes.js",
+   "owner": "core",
+   "revision": "b3b854521a4b4ef2792500010168ca28e4baa46ce4d41a61a9c59eaed03decac"
   },
   {
    "key": "via:55deaecbaf14b4841b0b",
@@ -630,6 +637,13 @@
    "slug": "src/ui/settings.js",
    "owner": "core",
    "revision": "ad2a7724c8793de2c38cba7c1ad7b2f8d5858cfaeb995dd4c4a1b93025b4c817"
+  },
+  {
+   "key": "via:55d129831ebe806374ff",
+   "kind": "part",
+   "slug": "src/ui/sources.js",
+   "owner": "core",
+   "revision": "4d679511ee3953f37910c3c2484ebb353565bcfda408c19f959c958a01a930b9"
   },
   {
    "key": "via:1d2be022aa5f13765bde",

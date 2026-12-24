@@ -119,8 +119,14 @@ async function runPipeBody(opts) {
       let value;
       if (spec.value !== undefined) value = { type: port.type, value: spec.value };
       else if (spec.file) {
-        const buf = objects.getBytes(spec.file.sha256);
-        value = { type: port.type, value: { name: spec.file.name, sha256: spec.file.sha256, size: buf.length } };
+        let sha256 = spec.file.sha256;
+        let buf;
+        if (sha256) buf = objects.getBytes(sha256);
+        else {
+          buf = require('fs').readFileSync(spec.file.path);
+          sha256 = objects.putBytes(buf);
+        }
+        value = { type: port.type, value: { name: spec.file.name || 'file', sha256, size: buf.length } };
       } else if (spec.from) {
         const refs = Array.isArray(spec.from) ? spec.from : [spec.from];
         const gathered = [];
