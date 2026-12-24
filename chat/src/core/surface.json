@@ -1,6 +1,8 @@
 {
  "commands": [
   "addProjectFiles",
+  "approveSource",
+  "checkPipe",
   "copy",
   "createChat",
   "createFolder",
@@ -8,26 +10,41 @@
   "deleteChat",
   "deleteFolder",
   "deleteModel",
+  "deletePipe",
   "deleteProject",
   "findModels",
   "getChat",
   "getProject",
+  "getRun",
   "getTheme",
   "listModels",
   "listPanels",
+  "listPipes",
   "listProviders",
+  "listSources",
   "panel",
   "pickFiles",
+  "pickSkill",
+  "previewMcp",
+  "proposePorts",
   "removeProjectFile",
+  "removeSource",
   "renameFolder",
   "retry",
+  "runPipe",
   "saveModel",
+  "savePipe",
   "search",
   "send",
+  "setBoxDistro",
   "setDefaultModel",
+  "setEnabled",
+  "setPorts",
   "setTheme",
   "stop",
+  "stopRun",
   "tree",
+  "tryStation",
   "updateChat",
   "updateProject"
  ],
@@ -87,6 +104,13 @@
    "model",
    "provider"
   ],
+  "pipes": [
+   "body",
+   "created_ms",
+   "id",
+   "name",
+   "revision"
+  ],
   "project_files": [
    "created_ms",
    "id",
@@ -101,11 +125,40 @@
    "id",
    "instructions",
    "name"
+  ],
+  "runs": [
+   "ended_ms",
+   "id",
+   "nodes",
+   "pipe_id",
+   "pipe_revision",
+   "reason",
+   "started_ms",
+   "status"
+  ],
+  "sources": [
+   "config",
+   "created_ms",
+   "enabled",
+   "granted",
+   "id",
+   "kind",
+   "name",
+   "revision",
+   "secret_blob"
+  ],
+  "stations": [
+   "enabled",
+   "id",
+   "manifest",
+   "name",
+   "source_id"
   ]
  },
  "events": [
   "delta",
-  "done"
+  "done",
+  "run"
  ],
  "env": [
   "VIA_BOX",

@@ -67,4 +67,5 @@ ce90b298598d5be30cd627ad8882889588f1493fae2cb862c1ae3b9ef81dd528  test/unit/stor
 c129a892c78eb3bc612b61c5ab6dcf26cbbdb627b594a9126c09d64cb41113de  test/unit/store-projects.test.js
 cb1925ea29ddef70df20fe7b7a9653eed2d5edf8ea8452d2ac379f457061af92  test/unit/surface.test.js
 d43d56ae6cddc457778c9dfc765a58806249ac841b3f8725bd7ef64feb113d73  test/unit/threshold.test.js
+7417a7b50b1ce3f45730785718cfece6d833988310ade60a503088eef4e79d7d  test/unit/toggles.test.js
 e65f139014dde0f5cde5f8a18160c2915f1c10a55f8edd0a87ddde471e3a90da  test/unit/total.test.js

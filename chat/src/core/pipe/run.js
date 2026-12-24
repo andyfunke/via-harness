@@ -34,7 +34,7 @@ async function runPipe(opts) {
   const {
     pipe, stations, sources, store, objects, dataDir, runId, conn, call, resolve, signal, onNode,
   } = opts;
-  const checked = graph.check(pipe, stations);
+  const checked = graph.check(pipe, stations, opts.trial ? { trial: true } : {});
   if (!checked.ok) return { status: 'held', reason: checked.problems[0], nodes: [], outputs: {} };
   if (signal && signal.aborted) return { status: 'held', reason: 'stopped', nodes: [], outputs: {} };
 

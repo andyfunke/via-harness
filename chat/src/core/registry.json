@@ -37,6 +37,13 @@
    "revision": "dbacf56ef7a0cedafd1f2ea0f225024cbc7b1e85871a0879ba48ffbb1a5303dc"
   },
   {
+   "key": "via:a23fb3faaf1acdb00ffc",
+   "kind": "part",
+   "slug": "src/core/commands/pipes.js",
+   "owner": "core",
+   "revision": "5e9ccfb7b80b40e0070a93d01f5b6e121e4bd464ffc8d439301c96f9e20fa63e"
+  },
+  {
    "key": "via:cba95bff58fb5f792e39",
    "kind": "part",
    "slug": "src/core/commands/projects.js",
@@ -56,6 +63,13 @@
    "slug": "src/core/commands/settings.js",
    "owner": "core",
    "revision": "24ef0f00e1ddcfe2c3b5d3e0befbed05d03ab5537605c2f8dbf549cd6d879b2e"
+  },
+  {
+   "key": "via:88b29a3471d5879c3ce7",
+   "kind": "part",
+   "slug": "src/core/commands/sources.js",
+   "owner": "core",
+   "revision": "77ca964e512993ad4a812e60e1077217fedaf37b816ad933581398d4aef1b103"
   },
   {
    "key": "via:737a7fcffdb710d5133d",
@@ -125,7 +139,7 @@
    "kind": "part",
    "slug": "src/core/pipe/run.js",
    "owner": "core",
-   "revision": "4ac78a3bf03295d694d5cb4b6c881095c20d9c2433ebee81d64d0ff680122a9a"
+   "revision": "0ce0ab38184b5f9c9e6246eb120dbd007e8e955ad1a4b25a58fae2670747fe5f"
   },
   {
    "key": "via:d57fbd067760243d74b7",
@@ -174,7 +188,7 @@
    "kind": "part",
    "slug": "src/core/surface.json",
    "owner": "core",
-   "revision": "32660e8357cf994d71fdb78e381709329266052c89180c27af06723d8a91a506"
+   "revision": "78f5eec6fe897fb80a549884e506bb7769a2e35b1f08d0260b40744a2426caf4"
   },
   {
    "key": "via:2a022cb1278274a59dfc",
@@ -293,7 +307,7 @@
    "kind": "part",
    "slug": "src/main/api.js",
    "owner": "core",
-   "revision": "059d6e34f688df416e7cfb7e88aeceaca413873de9afa83cddb0fd26f6b2e642"
+   "revision": "aa37487bb9a194275a05c9010bdbb140224703812d4c2c17766323ef5139e70a"
   },
   {
    "key": "via:89d51b781a564952b3c6",
@@ -524,7 +538,7 @@
    "kind": "part",
    "slug": "src/main/store.js",
    "owner": "core",
-   "revision": "5148110085eb5dc956e3bef1b21a30af042b32250ea8dc80bf5115750c99cbf5"
+   "revision": "03a6953abcdbe3bfd90165c3b1b420d3ec3e659c1296c0f1ece88a951fe35cb9"
   },
   {
    "key": "via:0d340a6c614463751149",
