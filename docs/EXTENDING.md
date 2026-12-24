@@ -12,6 +12,8 @@ Via stays small. You add what you want beside it, and you never edit its files.
 | runner | `step(state, last)` | your own rails for headless jobs |
 | panel | `render(data)`, `act(data, id, values)` | your own screen |
 
+The `source` port (`stations`, `run`) is bundled only. Via fills it with the skill source and the MCP source. A harness cannot add a third-party `source` extension. Skills, servers and pipes are described in [SKILLS.md](SKILLS.md).
+
 3. `main.js` calls `viaExtension({...})` once with those functions. It is one file with no imports.
 4. It runs locked away: no files, no network, no Node, no keys. Ask for what you need in `permissions`.
 5. Get its revision: in `chat/`, run `npm run keys -- ext path/to/your-ext`. Put it in `harness.json` with the permissions you grant. Change one character and Via refuses it until you pin the new revision.
@@ -30,7 +32,7 @@ See [examples/my-harness](../examples/my-harness/) for a working provider, panel
  "disable": ["via.provider.anthropic", "via.rails"],
  "extensions": [{"dir": "my-provider", "revision": "<64 hex>", "grant": ["net:http://127.0.0.1:8765"]}]}
 ```
-`dir` is relative to this file. The built-in ids are `via.provider.anthropic`, `via.provider.openai`, `via.provider.gemini`, `via.provider.local`, `via.reader.basic` and `via.rails`.
+`dir` is relative to this file. The built-in ids are `via.provider.anthropic`, `via.provider.openai`, `via.provider.gemini`, `via.provider.local`, `via.reader.basic`, `via.rails`, `via.source.skill` and `via.source.mcp`.
 
 ## Manifest (`via-extension.json`)
 
@@ -38,7 +40,7 @@ See [examples/my-harness](../examples/my-harness/) for a working provider, panel
 |---|---|
 | `id` | lower case with at least one dot, such as `me.provider.thing`; may not start with `via.` |
 | `version`, `title` | your version string; the name shown |
-| `port`, `portMajor` | `provider`, `reader`, `runner` or `panel`; 1 |
+| `port`, `portMajor` | `provider`, `reader`, `runner` or `panel`; 1. `source` is bundled only |
 | `main` | a file in the same folder, at most 256 KB |
 | `permissions` | any of `net:<origin>` (such as `net:https://api.example.com`, no path), `read:chats`, `job:exec` |
 | provider: `label`, `defaultBaseUrl`, `keyRequired`, `modelRequired` | `defaultBaseUrl` must be an origin you ask for under `net:`; `modelRequired` must be `false` |
