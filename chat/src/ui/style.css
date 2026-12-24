@@ -328,3 +328,6 @@ button.quiet, select.quiet { border-color: transparent; background: transparent;
 
 .model-row.selected { border-color: var(--accent); }
 .model-row .label { cursor: pointer; }
+
+/* Hidden until app.js has wired the window. */
+.app.booting { visibility: hidden; }

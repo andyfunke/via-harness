@@ -401,6 +401,27 @@
    "revision": "5148110085eb5dc956e3bef1b21a30af042b32250ea8dc80bf5115750c99cbf5"
   },
   {
+   "key": "via:0d340a6c614463751149",
+   "kind": "part",
+   "slug": "src/ui/app.js",
+   "owner": "core",
+   "revision": "02b28e76a88cb3aa023334972a9c436959c2ee0fc8b4a5d45dff51a27c0689a8"
+  },
+  {
+   "key": "via:1963f27deb27187e571d",
+   "kind": "part",
+   "slug": "src/ui/base.js",
+   "owner": "core",
+   "revision": "1809c9c66685f9781aedccf7fa1124a312d4a16ad99c028a870fda3de8210136"
+  },
+  {
+   "key": "via:35f2b5e2e5f63dbf5fee",
+   "kind": "part",
+   "slug": "src/ui/chat.js",
+   "owner": "core",
+   "revision": "dc7086403c689609c7496da4d52f74cad01f260b3402ff31b7a20a51598b1c73"
+  },
+  {
    "key": "via:739f3546608796bee2a7",
    "kind": "part",
    "slug": "src/ui/format.js",
@@ -412,21 +433,35 @@
    "kind": "part",
    "slug": "src/ui/index.html",
    "owner": "core",
-   "revision": "52b0a5f9c039e50aa7121a8bbd1fe8f856d803fae06f435c97963fafcf892dd0"
+   "revision": "d77af81eee5d61681ecc7e7d5749bab25dd542451e6995ad7d87e41aacf3df8d"
   },
   {
-   "key": "via:5d58a305880eef5ab41e",
+   "key": "via:55deaecbaf14b4841b0b",
    "kind": "part",
-   "slug": "src/ui/renderer.js",
+   "slug": "src/ui/project.js",
    "owner": "core",
-   "revision": "f0182dd9bb8303ea032b164d456c5285cf81de79e6ef7f15126f8f4e98aef74d"
+   "revision": "c657684f99200bb7558353545dd41ea9e38cdf514b05365c40a5f016adf77e44"
+  },
+  {
+   "key": "via:fed4747ccd283ed1d195",
+   "kind": "part",
+   "slug": "src/ui/settings.js",
+   "owner": "core",
+   "revision": "ad2a7724c8793de2c38cba7c1ad7b2f8d5858cfaeb995dd4c4a1b93025b4c817"
   },
   {
    "key": "via:1d2be022aa5f13765bde",
    "kind": "part",
    "slug": "src/ui/style.css",
    "owner": "core",
-   "revision": "8576a12d4d3d6cf36f43e5333ddc9bb96ea66fdd5a260fa2d05cacbfc11c646b"
+   "revision": "1ca9b8b1b3e83477515fb4935e043873263a17d8cb02ca2526d837a633b636e1"
+  },
+  {
+   "key": "via:8033f3453131f6d786e6",
+   "kind": "part",
+   "slug": "src/ui/tree.js",
+   "owner": "core",
+   "revision": "22137980f69c63da749c29a7f18cdb8d913b215ba6fa84dd8670745129376cf3"
   },
   {
    "key": "via:be02f89c7868fac5cc5e",
