@@ -4,6 +4,9 @@ const path = require('path');
 const { createSender } = require('./send');
 const registry = require('../core/registry');
 require('./providers'); // registers the bundled providers
+if (!registry.get('source', 'skill')) {
+  registry.register('source', 'via.source.skill', 'skill', require('../extensions/via.source.skill'));
+}
 
 const groups = ['folders', 'projects', 'chats', 'sending', 'models', 'settings', 'panels']
   .map((name) => require('../core/commands/' + name));

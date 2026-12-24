@@ -1,0 +1,9 @@
+{
+  "id": "via.source.skill",
+  "version": "1.0.0",
+  "title": "Agent Skills",
+  "port": "source",
+  "portMajor": 1,
+  "main": "index.js",
+  "permissions": ["run:scripts"]
+}

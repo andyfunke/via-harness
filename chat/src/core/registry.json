@@ -132,14 +132,14 @@
    "kind": "part",
    "slug": "src/core/ports.json",
    "owner": "core",
-   "revision": "9e886b1b21798816889f605e6f25ec946ae680c90e830cea487cba2114e8ae28"
+   "revision": "1645839d0ce5564118299484ae7d248a0d300114c3d48d25253ebf8ac6c62790"
   },
   {
    "key": "via:f4155cdb8bc8fc701269",
    "kind": "part",
    "slug": "src/core/registry.js",
    "owner": "core",
-   "revision": "574222dff04b6ad8adb018062b32a4e3822dc8bd2e4e6dc6de5ad9656db4e428"
+   "revision": "8ca658ef2ed58557df8fbf296cbebf517801cbe1461d4f1a9ab46dccefa9ea17"
   },
   {
    "key": "via:96d5be42066b3893bf4a",
@@ -247,11 +247,46 @@
    "revision": "e80d4a999bca70559286f5c321d48b7e441414e59490540b2bc19d938cdb9022"
   },
   {
+   "key": "via:1d70045c868547897065",
+   "kind": "part",
+   "slug": "src/extensions/via.source.skill/args.js",
+   "owner": "via.source.skill",
+   "revision": "0c94d59c3fe88d63555e2a13d8177281b5980449bf17bd8c5d0214fce03ef861"
+  },
+  {
+   "key": "via:07195c586705e4f8c462",
+   "kind": "part",
+   "slug": "src/extensions/via.source.skill/frontmatter.js",
+   "owner": "via.source.skill",
+   "revision": "209e7bf9fa120a949022e590132f4135cfa9d2e6b2b4b95ed280ee918599789f"
+  },
+  {
+   "key": "via:913c08d959cd12a299c4",
+   "kind": "part",
+   "slug": "src/extensions/via.source.skill/index.js",
+   "owner": "via.source.skill",
+   "revision": "f81cc7fb8c65ab15e156a33f9c699a04d19689ff49c253780b3449c22c4cd509"
+  },
+  {
+   "key": "via:b316ed3dad486fdf4875",
+   "kind": "part",
+   "slug": "src/extensions/via.source.skill/install.js",
+   "owner": "via.source.skill",
+   "revision": "53a079350b6c9be68e56ae7ee9e6b11e66139d75f8eee7e8196bbf42d9c2bff0"
+  },
+  {
+   "key": "via:54354093667995b6dee7",
+   "kind": "part",
+   "slug": "src/extensions/via.source.skill/via-extension.json",
+   "owner": "via.source.skill",
+   "revision": "853cbf2fc18a9f58d2c61d3542aa0c8f9fcdb7a4c47f47841145f26900568d7e"
+  },
+  {
    "key": "via:bd0e834d5edb7ab03f70",
    "kind": "part",
    "slug": "src/main/api.js",
    "owner": "core",
-   "revision": "c996a92c32362bb05acd617fbbb1f7dd003517b49b1801a245acffd5fe9295b6"
+   "revision": "059d6e34f688df416e7cfb7e88aeceaca413873de9afa83cddb0fd26f6b2e642"
   },
   {
    "key": "via:89d51b781a564952b3c6",
@@ -570,6 +605,12 @@
    "kind": "port",
    "slug": "panel",
    "revision": "9e1dcc9c92837bfecc067c0f1b51088201d69ab7c98a3c8d28e78de9c21bb392"
+  },
+  {
+   "key": "via:31ee0c3b95fba160ae36",
+   "kind": "port",
+   "slug": "source",
+   "revision": "4e70f71c6aee05283a54131ce0e4afbf5b6e29816ab23660fb7b4e54689a6421"
   }
  ]
 }
