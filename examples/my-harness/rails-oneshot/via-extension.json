@@ -1,0 +1,2 @@
+{"id":"sample.rails.oneshot","version":"1.0.0","title":"One-shot rails","port":"runner","portMajor":1,
+ "main":"main.js","permissions":[],"modes":["make"]}

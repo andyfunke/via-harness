@@ -1,0 +1,2 @@
+{"provider":{"major":1,"methods":["build","parse"]},"reader":{"major":1,"methods":["read"]},
+ "runner":{"major":1,"methods":["step"]},"panel":{"major":1,"methods":["render","act"]}}

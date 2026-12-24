@@ -1,0 +1,31 @@
+{
+ "harness": 1,
+ "disable": [
+  "via.provider.anthropic",
+  "via.provider.openai",
+  "via.provider.gemini",
+  "via.provider.local",
+  "via.rails"
+ ],
+ "extensions": [
+  {
+   "dir": "provider-echo",
+   "revision": "5b05a414ec410324f0daa7643d1ed7854e47e842e2cbb09c077de8e9cc9b76f5",
+   "grant": [
+    "net:http://127.0.0.1:8765"
+   ]
+  },
+  {
+   "dir": "panel-stats",
+   "revision": "ec403f319b45b6649a89a9695d9871845a0170f1b46d3846c99a18ea0bc89c9b",
+   "grant": [
+    "read:chats"
+   ]
+  },
+  {
+   "dir": "rails-oneshot",
+   "revision": "48f7b308dbe5947c6102d1eea55f587b2644df0c07a131ec5e4bcbada2123d3b",
+   "grant": []
+  }
+ ]
+}

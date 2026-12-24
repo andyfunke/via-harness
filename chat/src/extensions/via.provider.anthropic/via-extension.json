@@ -1,0 +1,9 @@
+{
+ "id": "via.provider.anthropic",
+ "version": "1.0.0",
+ "title": "Anthropic",
+ "port": "provider",
+ "portMajor": 1,
+ "main": "index.js",
+ "permissions": []
+}

@@ -1,0 +1,3 @@
+{"id":"sample.provider.echo","version":"1.0.0","title":"Echo","port":"provider","portMajor":1,
+ "main":"main.js","permissions":["net:http://127.0.0.1:8765"],
+ "label":"Echo","defaultBaseUrl":"http://127.0.0.1:8765","keyRequired":false,"modelRequired":false}

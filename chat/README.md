@@ -29,3 +29,7 @@ For LM Studio: start its local server, pick `local`, and use `http://127.0.0.1:1
 ## Unsigned installers
 
 The installers are not signed. Windows: More info, then Run anyway. Mac: open once, then System Settings, Privacy & Security, Open Anyway.
+
+## Extending
+
+Via stays small on purpose. To add a provider, a file reader, your own rails or a panel without editing Via, see [docs/EXTENDING.md](../docs/EXTENDING.md) and the sample in [examples/my-harness](../examples/my-harness/).
