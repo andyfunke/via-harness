@@ -12,17 +12,37 @@
     "test:e2e": "playwright test --trace off",
     "lock": "node scripts/lock.js",
     "verify": "node scripts/verify.js",
-    "dist": "electron-builder --publish never"
+    "dist": "electron-builder --publish never",
+    "keys": "node scripts/keys.js"
   },
-  "dependencies": { "markdown-it": "15.2.1", "pdfjs-dist": "6.5.438" },
-  "devDependencies": { "@playwright/test": "1.66.1", "electron": "45.8.2", "electron-builder": "26.18.0" },
+  "dependencies": {
+    "markdown-it": "15.2.1",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
   "build": {
     "appId": "com.viachat.app",
     "productName": "Via",
-    "files": ["src/**", "package.json"],
-    "directories": { "output": "dist" },
+    "files": [
+      "src/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
     "artifactName": "Via-${version}-${os}-${arch}.${ext}",
-    "win": { "target": "nsis" },
-    "mac": { "target": "dmg", "identity": "-", "hardenedRuntime": false, "category": "public.app-category.productivity" }
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "category": "public.app-category.productivity"
+    }
   }
 }

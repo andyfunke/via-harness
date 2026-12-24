@@ -23,6 +23,7 @@ f20682b11f2b0a1d1529146dbb4268d8ce515aafbb3d7b0a07e4990dca87639f  test/unit/extr
 0fd4b599ad8e9517cd684ca5360574d2e977b9a1f58f3ee18b6511f28e16fa62  test/unit/extra-search.test.js
 cbb83519f6ec7c30080d0eec93fe6642878c6aac6ea79ec9d84603009b95269b  test/unit/extra-stop-retry.test.js
 df36b1b865d047f7e94c251e73e635831cde9874f6bb8783ee3fd7ccdc7dca80  test/unit/format.test.js
+065033301bde6006e3c8669428787c80e93aac1cdc9fa9a9857b786ec5d13e86  test/unit/keys-registry.test.js
 3054ce76d00c5ee1550947811677564aabdc07e2e8a931616d55915449933244  test/unit/keys.test.js
 90ad8a0d72836759a14d268dcdef244212b11b5275badb01fbb7b17fb57f54ed  test/unit/local-thinking.test.js
 449e87a88665d8c7601712beecc6c733e5e861d5f6643edb1f108cfc91e3632c  test/unit/make-adapter.test.js

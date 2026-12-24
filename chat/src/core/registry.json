@@ -1,0 +1,302 @@
+{
+ "scheme": "ecta:v1",
+ "entries": [
+  {
+   "key": "via:62e2c3ff4018d4beb54e",
+   "kind": "part",
+   "slug": "src/core/keys.js",
+   "owner": "core",
+   "revision": "df168e18dc3d26beb25c59116786596dbe3e2c4363a4f933a29138f63ff042ff"
+  },
+  {
+   "key": "via:441f72d4d9306c69ac9c",
+   "kind": "part",
+   "slug": "src/core/ports.json",
+   "owner": "core",
+   "revision": "9e886b1b21798816889f605e6f25ec946ae680c90e830cea487cba2114e8ae28"
+  },
+  {
+   "key": "via:bd0e834d5edb7ab03f70",
+   "kind": "part",
+   "slug": "src/main/api.js",
+   "owner": "core",
+   "revision": "68939fe79341ec2ae62a92c64748a46c57b92a94e9fed5703b661d071bc63ecb"
+  },
+  {
+   "key": "via:89d51b781a564952b3c6",
+   "kind": "part",
+   "slug": "src/main/attach.js",
+   "owner": "core",
+   "revision": "3fa9c6cefe34ad6b04d00962e473c551610e8bc14dc1ae3dbc1e03aaeef7a4fa"
+  },
+  {
+   "key": "via:f0976fd0bf6404f276a3",
+   "kind": "part",
+   "slug": "src/main/keys.js",
+   "owner": "core",
+   "revision": "6a2dbae2fcf1d59d67e39c5c349ce1a5f696fff263628c6d766ede41f3c05985"
+  },
+  {
+   "key": "via:2be4e1e96d086167a02d",
+   "kind": "part",
+   "slug": "src/main/main.js",
+   "owner": "core",
+   "revision": "398d11d8a3285a4d587d01718aba1e850b0edc909752b8b9c98a4be3ed7150de"
+  },
+  {
+   "key": "via:a455a03394ddd121ac74",
+   "kind": "part",
+   "slug": "src/main/make/adapter.js",
+   "owner": "via.rails",
+   "revision": "2ebed445446a2dad9fb22611104c8afc4a6ce274a156a003d8ca170f5647ccce"
+  },
+  {
+   "key": "via:fe428eabde55cac3ed53",
+   "kind": "part",
+   "slug": "src/main/make/engine-lock.json",
+   "owner": "via.rails",
+   "revision": "18a9047577b088d1002ee0cc51312953ea44f35a98511161e83e256d8f50455f"
+  },
+  {
+   "key": "via:51335ab3d433a27e7ad8",
+   "kind": "part",
+   "slug": "src/main/make/environment.js",
+   "owner": "via.rails",
+   "revision": "657949343d5cfac5b68e303a75d435d8e96716d78a6db8036fdb84da99546f21"
+  },
+  {
+   "key": "via:7ea0b1708e2537e24600",
+   "kind": "part",
+   "slug": "src/main/make/files.js",
+   "owner": "via.rails",
+   "revision": "b9c5ac2a52a03a00b36c5879bbaf87b6e6f41d1fa94a4df09d05101828a513bd"
+  },
+  {
+   "key": "via:2464e77cf163a1489f65",
+   "kind": "part",
+   "slug": "src/main/make/gates.js",
+   "owner": "via.rails",
+   "revision": "fd9929e7af53ff2088939bc688c2f043fc1cf417ece765eec1c2ff06fff5a3d0"
+  },
+  {
+   "key": "via:ce130896d363b455ef0b",
+   "kind": "part",
+   "slug": "src/main/make/host.js",
+   "owner": "via.rails",
+   "revision": "21d1b5c2c7eb4e1d5c04f31f48f2a85268cac191670e616496718f99fc5a476c"
+  },
+  {
+   "key": "via:5920c5b55fa033284074",
+   "kind": "part",
+   "slug": "src/main/make/job.js",
+   "owner": "via.rails",
+   "revision": "01322196e2e1d6316452d286e11acbe444b15f38f0936451251e53bd8fc961ae"
+  },
+  {
+   "key": "via:283d0b05e879285f862e",
+   "kind": "part",
+   "slug": "src/main/make/limits.js",
+   "owner": "via.rails",
+   "revision": "92d9cf1d74e7c8cf6b5a09a182bac5e600bd6d07fc0a262e1ebf583ea2e0cdf0"
+  },
+  {
+   "key": "via:22858067e1b679e1beb6",
+   "kind": "part",
+   "slug": "src/main/make/line.js",
+   "owner": "via.rails",
+   "revision": "9a71e1a871f6e93326fed8c489e58fc170158ed1f0d7f30cc0bbf331af082421"
+  },
+  {
+   "key": "via:ce0cc38803a3688a60fc",
+   "kind": "part",
+   "slug": "src/main/make/loop.js",
+   "owner": "via.rails",
+   "revision": "de0d7852738fa212f5866272f03e091667f73b2ae402303a8ae63bb33ab3a3b8"
+  },
+  {
+   "key": "via:437a2b6bcc49789fbf85",
+   "kind": "part",
+   "slug": "src/main/make/model.js",
+   "owner": "via.rails",
+   "revision": "36d3cd894dd5d6064afe3d5c945637517c5cdecf2f36d8bd4849675eb1899482"
+  },
+  {
+   "key": "via:1a25f10801f0df70541b",
+   "kind": "part",
+   "slug": "src/main/make/package.js",
+   "owner": "via.rails",
+   "revision": "15f77b47906085a8e69f07ccaa1d3d9041ab8db81bbd586b3948063da2612261"
+  },
+  {
+   "key": "via:e5787104f2a570b27869",
+   "kind": "part",
+   "slug": "src/main/make/patrons/delivery.js",
+   "owner": "via.rails",
+   "revision": "62fdc6e7b0de28e8be84b2ced27ea69d4a5a587d0dc370b4d473a49d8689f91e"
+  },
+  {
+   "key": "via:7dffaaa3f83c02ed59e7",
+   "kind": "part",
+   "slug": "src/main/make/patrons/examiner.js",
+   "owner": "via.rails",
+   "revision": "eb0324be610489c2722c7f95078304852cf8a9923bac09cf5fb558ee94efc0f2"
+  },
+  {
+   "key": "via:3115923c2d71d286cbe6",
+   "kind": "part",
+   "slug": "src/main/make/patrons/files.js",
+   "owner": "via.rails",
+   "revision": "aa80a6b86953c8f230f981646157fd8bd2bab741efc7d83d4f7b2e0173b9a360"
+  },
+  {
+   "key": "via:c919d28cb2b176c76d74",
+   "kind": "part",
+   "slug": "src/main/make/patrons/gate.js",
+   "owner": "via.rails",
+   "revision": "01d2738e78748c0512bfa53e55c6286451b88fcbf237dcd17c89fded45fcdf1f"
+  },
+  {
+   "key": "via:c10bfdb36a23580c3831",
+   "kind": "part",
+   "slug": "src/main/make/patrons/index.js",
+   "owner": "via.rails",
+   "revision": "39ef09b7669c7b1249a0f4facf4261f8f6224108d1a207f1061d754599391852"
+  },
+  {
+   "key": "via:ca604ed190ea463c745e",
+   "kind": "part",
+   "slug": "src/main/make/patrons/lovelace.js",
+   "owner": "via.rails",
+   "revision": "8e8ad64f6fdef7129697571d87c665676c8602e53dce487700a803dadab83a85"
+  },
+  {
+   "key": "via:d8d91f44d54b6558bbc2",
+   "kind": "part",
+   "slug": "src/main/make/preflight.js",
+   "owner": "via.rails",
+   "revision": "c0485f1ea8fca20fc616e2aac1cc65c9f3d9156ed829b8c1c07790356854efc3"
+  },
+  {
+   "key": "via:4eb54faa2b78888cfc5b",
+   "kind": "part",
+   "slug": "src/main/make/probe.js",
+   "owner": "via.rails",
+   "revision": "35f283a239cf0273697ea0138b00f52aa00a034c1cd877ee055b278091b5544a"
+  },
+  {
+   "key": "via:335812d9486ff0f398b7",
+   "kind": "part",
+   "slug": "src/main/make/prompts.js",
+   "owner": "via.rails",
+   "revision": "610319e507d0d8e430934fc59db844c4cd3f8dac03b9b6f0e69120738ae049dd"
+  },
+  {
+   "key": "via:1827a17e367e7d08d96f",
+   "kind": "part",
+   "slug": "src/main/make/receipt.js",
+   "owner": "via.rails",
+   "revision": "a8205f6a76d396d09cd2f861f9d1497072b5ddd8a556318e74ceb091c2625e65"
+  },
+  {
+   "key": "via:86a2b2013910d39b9e43",
+   "kind": "part",
+   "slug": "src/main/make/runreport.js",
+   "owner": "via.rails",
+   "revision": "a9acd65ecf35bdc5110d78912db1cb5454aaa111de38b545a927bb62a9761cb3"
+  },
+  {
+   "key": "via:208ae78e73b2d059cc83",
+   "kind": "part",
+   "slug": "src/main/make/sandbox.js",
+   "owner": "via.rails",
+   "revision": "07b3ebc635871484677c59dfc8d617cb688ecdd9babaa45ce49a50a6f1aa1aab"
+  },
+  {
+   "key": "via:0c67a09db67ad994ae95",
+   "kind": "part",
+   "slug": "src/main/make/telemetry.js",
+   "owner": "via.rails",
+   "revision": "9481fd32157219d612f6f2799c722f464dcd97a6ec4690631cb9fc8b4069d1bc"
+  },
+  {
+   "key": "via:79e0121d894e0d129896",
+   "kind": "part",
+   "slug": "src/main/preload.js",
+   "owner": "core",
+   "revision": "5b91a3b00a8d55309d78aee443c030f6b0dab6712a1d8c5ccd47eed5affbd233"
+  },
+  {
+   "key": "via:670c7e165da85e423778",
+   "kind": "part",
+   "slug": "src/main/providers.js",
+   "owner": "core",
+   "revision": "a8ed3a9d8cbd786c686671da488cf5fc356a8ba92d5d990dcc9b8ff3cfb87fa6"
+  },
+  {
+   "key": "via:0173104336f1d88d3bc0",
+   "kind": "part",
+   "slug": "src/main/send.js",
+   "owner": "core",
+   "revision": "4eabe6ad8ba37bb0c6877d337b38099ff16ba4811f74f70cd5f687be32662ebe"
+  },
+  {
+   "key": "via:2c7fceb544e84d64e479",
+   "kind": "part",
+   "slug": "src/main/store.js",
+   "owner": "core",
+   "revision": "de1853bd1574cebfaede6756aed6be44d4de6aa36f4af399494623ab4cdd3007"
+  },
+  {
+   "key": "via:739f3546608796bee2a7",
+   "kind": "part",
+   "slug": "src/ui/format.js",
+   "owner": "core",
+   "revision": "1ca69a2ab98280dcf024585d68c4fc8b6f83d3daaf5be872ad741bb2cc387d90"
+  },
+  {
+   "key": "via:18422dc98033123574a3",
+   "kind": "part",
+   "slug": "src/ui/index.html",
+   "owner": "core",
+   "revision": "275f39cab555c49c3babb788fba05184140bfa4d7d4e3eca9d011432b0ed4367"
+  },
+  {
+   "key": "via:5d58a305880eef5ab41e",
+   "kind": "part",
+   "slug": "src/ui/renderer.js",
+   "owner": "core",
+   "revision": "c234a757a0bfcb288819bd03b4410756ea4434b05a10e4e650a0ba9b53ff93d2"
+  },
+  {
+   "key": "via:1d2be022aa5f13765bde",
+   "kind": "part",
+   "slug": "src/ui/style.css",
+   "owner": "core",
+   "revision": "8576a12d4d3d6cf36f43e5333ddc9bb96ea66fdd5a260fa2d05cacbfc11c646b"
+  },
+  {
+   "key": "via:be02f89c7868fac5cc5e",
+   "kind": "port",
+   "slug": "provider",
+   "revision": "0629fc88a6050bb508be1c80d78339a219a0a27f4f2f517ab8fd45a8e131e9cc"
+  },
+  {
+   "key": "via:72626bb9e9f253f7075f",
+   "kind": "port",
+   "slug": "reader",
+   "revision": "564628d0eb831aef00e25715e21306a121e8543d4a6631b22d41ebabdace5e95"
+  },
+  {
+   "key": "via:158f7afda024829673d7",
+   "kind": "port",
+   "slug": "runner",
+   "revision": "6a31f038498f11dc35a0afca0f4cedc0b4cde07271f2bcac23aeb5a5b1a2179c"
+  },
+  {
+   "key": "via:a6d08ab93be2a3df9f18",
+   "kind": "port",
+   "slug": "panel",
+   "revision": "9e1dcc9c92837bfecc067c0f1b51088201d69ab7c98a3c8d28e78de9c21bb392"
+  }
+ ]
+}
