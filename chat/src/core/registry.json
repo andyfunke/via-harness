@@ -16,6 +16,13 @@
    "revision": "9e886b1b21798816889f605e6f25ec946ae680c90e830cea487cba2114e8ae28"
   },
   {
+   "key": "via:7c0b7a470f54637094b7",
+   "kind": "part",
+   "slug": "src/core/surface.json",
+   "owner": "core",
+   "revision": "bbca1f5cd1b70beb368310d9a91cf7c4ae4feb1076555208d93bb5e1ae8287ea"
+  },
+  {
    "key": "via:bd0e834d5edb7ab03f70",
    "kind": "part",
    "slug": "src/main/api.js",
