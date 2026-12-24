@@ -15,6 +15,11 @@ const ID = /^[a-z0-9]+(\.[a-z0-9-]+)+$/;
 
 function allowedPermission(p) {
   if (p === 'read:chats' || p === 'job:exec') return true;
+  if (p.startsWith('call:')) {
+    const name = p.slice(5);
+    const ep = require('./endpoints').ENDPOINTS.find((e) => e.name === name);
+    return !!ep && !ep.owner_only && p === 'call:' + name;
+  }
   if (!p.startsWith('net:')) return false;
   try { const u = new URL(p.slice(4)); return ['http:', 'https:'].includes(u.protocol) && p === 'net:' + u.origin; } catch { return false; }
 }

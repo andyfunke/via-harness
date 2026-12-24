@@ -72,6 +72,20 @@
    "revision": "06e0a4788c833e2b950635099cc7b6afad0a96bf5c0493c7b4f1d7a411f03ce3"
   },
   {
+   "key": "via:83e8dda438be4debb716",
+   "kind": "part",
+   "slug": "src/core/describe.js",
+   "owner": "core",
+   "revision": "51473b887d4aea45a8a3761cc8ef13d942766a7e92f0a4366e7146c0c13e7a7c"
+  },
+  {
+   "key": "via:66b978fe26687b1d7013",
+   "kind": "part",
+   "slug": "src/core/endpoints.js",
+   "owner": "core",
+   "revision": "1023c56345dc00275cd41351672d1691f4ad9e94dfc1462959e8c40ac5797e1a"
+  },
+  {
    "key": "via:737a7fcffdb710d5133d",
    "kind": "part",
    "slug": "src/core/http.js",
@@ -90,7 +104,7 @@
    "kind": "part",
    "slug": "src/core/load.js",
    "owner": "core",
-   "revision": "ed360cb2ca0fde994d323313c72c39294f3cabf13b72808dab3e6277ac2a4972"
+   "revision": "5c63742ec27bedce809ff2b4634f7597553e9afd981b377689616d9fe33f96f5"
   },
   {
    "key": "via:10af305c31ac5c561514",
@@ -181,14 +195,14 @@
    "kind": "part",
    "slug": "src/core/step-runner.js",
    "owner": "core",
-   "revision": "302f8f6b14740f3f575da0269de26c59199c8e6d95538c87a1bf7150fa334137"
+   "revision": "0d3b1b3377fcf54dc5212a559c275738033f722365ce18315cba36d757045fbd"
   },
   {
    "key": "via:7c0b7a470f54637094b7",
    "kind": "part",
    "slug": "src/core/surface.json",
    "owner": "core",
-   "revision": "12dd75ddc42b495a4ab61c3700703e80ab23975389e5d748e7daaebaa8460a83"
+   "revision": "16d31c9e4f37f4757b7070a5923f5280c1b4cbad9dfd72a7868ea552d82e9011"
   },
   {
    "key": "via:aeaffcd545d645f4b9b7",
@@ -356,7 +370,7 @@
    "kind": "part",
    "slug": "src/main/main.js",
    "owner": "core",
-   "revision": "d60c50d99efa0893040cdbef74384f359384eedc0122a2bd56826b8cb7f4a94e"
+   "revision": "eff74ae895426f1086c55a3ba3def7f2971ded464ad3602fbeb2e07b1625fccb"
   },
   {
    "key": "via:a455a03394ddd121ac74",

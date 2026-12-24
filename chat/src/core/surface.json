@@ -162,6 +162,7 @@
  ],
  "env": [
   "VIA_BOX",
+  "VIA_CALL",
   "VIA_HARNESS",
   "VIA_HOME",
   "VIA_MAKE_JOB",

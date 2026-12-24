@@ -1,0 +1,1684 @@
+{
+  "schema": "via.describe/v1",
+  "read_me": "Use Via in process with endpoints.open, with a call file VIA_CALL=calls.json, or from an extension granted call:<endpoint>. Example call file: {\"calls\":[{\"name\":\"sources.list\",\"args\":{}}]}.",
+  "endpoints": [
+    {
+      "name": "chats.list",
+      "what": "List chats",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "title": {
+              "type": "string"
+            },
+            "folder_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "project_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "model_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "created_ms": {
+              "type": "integer"
+            },
+            "updated_ms": {
+              "type": "integer"
+            }
+          },
+          "required": []
+        }
+      },
+      "owner_only": false
+    },
+    {
+      "name": "chats.get",
+      "what": "Get one chat",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "folder_id": {},
+          "project_id": {},
+          "model_id": {},
+          "created_ms": {
+            "type": "integer"
+          },
+          "updated_ms": {
+            "type": "integer"
+          },
+          "messages": {
+            "type": "array",
+            "items": {}
+          },
+          "total": {}
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "owner_only": false
+    },
+    {
+      "name": "chats.create",
+      "what": "Create a chat",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "folderId": {
+            "type": "integer"
+          },
+          "projectId": {
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "integer"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "chats.update",
+      "what": "Update a chat",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "folderId": {
+            "type": "integer"
+          },
+          "modelId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "chats.delete",
+      "what": "Delete a chat",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "chats.search",
+      "what": "Search chats",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "output": {
+        "type": "array",
+        "items": {}
+      },
+      "owner_only": false
+    },
+    {
+      "name": "chats.send",
+      "what": "Send a chat message and wait",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chatId": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "chatId",
+          "text"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "messageId": {
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "owner_only": false
+    },
+    {
+      "name": "chats.retry",
+      "what": "Retry the last chat reply",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chatId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "chatId"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "messageId": {
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "owner_only": false
+    },
+    {
+      "name": "chats.stop",
+      "what": "Stop a chat reply",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "messageId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "messageId"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "providers.list",
+      "what": "List providers",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "providers": {
+            "type": "array",
+            "items": {}
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": []
+      },
+      "owner_only": false
+    },
+    {
+      "name": "models.find",
+      "what": "Find models at an address",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "baseUrl": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider"
+        ]
+      },
+      "output": {},
+      "owner_only": true
+    },
+    {
+      "name": "models.list",
+      "what": "List saved models",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "provider": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "baseUrl": {
+              "type": "string"
+            },
+            "hasKey": {
+              "type": "boolean"
+            },
+            "isDefault": {
+              "type": "boolean"
+            }
+          },
+          "required": []
+        }
+      },
+      "owner_only": false
+    },
+    {
+      "name": "models.save",
+      "what": "Save a model",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "baseUrl": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "model"
+        ]
+      },
+      "output": {
+        "type": "integer"
+      },
+      "owner_only": true
+    },
+    {
+      "name": "models.delete",
+      "what": "Delete a model",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "models.setDefault",
+      "what": "Set the default model",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "projects.list",
+      "what": "List projects",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "array",
+        "items": {}
+      },
+      "owner_only": false
+    },
+    {
+      "name": "projects.get",
+      "what": "Get one project",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {},
+      "owner_only": false
+    },
+    {
+      "name": "projects.create",
+      "what": "Create a project",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "folderId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "output": {
+        "type": "integer"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "projects.update",
+      "what": "Update a project",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "folderId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "projects.delete",
+      "what": "Delete a project",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "projects.removeFile",
+      "what": "Remove a project file",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "projects.addFiles",
+      "what": "Add files to a project",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "paths"
+        ]
+      },
+      "output": {
+        "type": "array",
+        "items": {}
+      },
+      "owner_only": true
+    },
+    {
+      "name": "folders.list",
+      "what": "List folders",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chatFolders": {
+            "type": "array",
+            "items": {}
+          },
+          "projectFolders": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": []
+      },
+      "owner_only": false
+    },
+    {
+      "name": "folders.create",
+      "what": "Create a folder",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "name"
+        ]
+      },
+      "output": {
+        "type": "integer"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "folders.rename",
+      "what": "Rename a folder",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "folders.delete",
+      "what": "Delete a folder",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "files.add",
+      "what": "Add a file to the object store",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "sha256",
+          "size"
+        ]
+      },
+      "owner_only": true
+    },
+    {
+      "name": "sources.inspectSkill",
+      "what": "Inspect a skill folder",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "output": {},
+      "owner_only": true
+    },
+    {
+      "name": "sources.inspectMcp",
+      "what": "Inspect an MCP server",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ]
+      },
+      "output": {},
+      "owner_only": true
+    },
+    {
+      "name": "sources.approve",
+      "what": "Approve a source preview",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "previewId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "previewId"
+        ]
+      },
+      "output": {
+        "type": "integer"
+      },
+      "owner_only": true
+    },
+    {
+      "name": "sources.list",
+      "what": "List sources",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "array",
+        "items": {}
+      },
+      "owner_only": false
+    },
+    {
+      "name": "sources.remove",
+      "what": "Remove a source",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "sources.setEnabled",
+      "what": "Switch a source or station",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sourceId": {
+            "type": "integer"
+          },
+          "stationId": {
+            "type": "integer"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sourceId",
+          "enabled"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "sources.setBoxDistro",
+      "what": "Set the WSL distro",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "distro": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "distro"
+        ]
+      },
+      "output": {
+        "type": "string"
+      },
+      "owner_only": true
+    },
+    {
+      "name": "stations.setPorts",
+      "what": "Confirm station ports",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "stationId": {
+            "type": "integer"
+          },
+          "ports": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "stationId",
+          "ports"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "stations.proposePorts",
+      "what": "Propose names for unconfirmed ports",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "stationId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "stationId"
+        ]
+      },
+      "output": {
+        "type": "array",
+        "items": {}
+      },
+      "owner_only": false
+    },
+    {
+      "name": "stations.try",
+      "what": "Try a station once",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "stationId": {
+            "type": "integer"
+          },
+          "inputs": {}
+        },
+        "required": [
+          "stationId"
+        ]
+      },
+      "output": {},
+      "owner_only": false
+    },
+    {
+      "name": "pipes.list",
+      "what": "List pipes",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "array",
+        "items": {}
+      },
+      "owner_only": false
+    },
+    {
+      "name": "pipes.check",
+      "what": "Check a pipe",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pipe": {}
+        },
+        "required": [
+          "pipe"
+        ]
+      },
+      "output": {},
+      "owner_only": false
+    },
+    {
+      "name": "pipes.save",
+      "what": "Save a pipe",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "pipe": {}
+        },
+        "required": [
+          "pipe"
+        ]
+      },
+      "output": {
+        "type": "integer"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "pipes.delete",
+      "what": "Delete a pipe",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "pipes.run",
+      "what": "Run a pipe and wait",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "runId": {
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "owner_only": false
+    },
+    {
+      "name": "runs.get",
+      "what": "Get a run",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "runId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "runId"
+        ]
+      },
+      "output": {},
+      "owner_only": false
+    },
+    {
+      "name": "runs.stop",
+      "what": "Stop a run",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "runId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "runId"
+        ]
+      },
+      "output": {
+        "type": "null"
+      },
+      "owner_only": false
+    },
+    {
+      "name": "telemetry.status",
+      "what": "Read the telemetry setting",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "file": {
+            "type": "string"
+          },
+          "includeText": {
+            "type": "boolean"
+          },
+          "lastError": {}
+        },
+        "required": []
+      },
+      "owner_only": false
+    },
+    {
+      "name": "telemetry.configure",
+      "what": "Change the telemetry setting",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "file": {
+            "type": "string"
+          },
+          "includeText": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "file": {
+            "type": "string"
+          },
+          "includeText": {
+            "type": "boolean"
+          },
+          "lastError": {}
+        },
+        "required": []
+      },
+      "owner_only": false
+    },
+    {
+      "name": "telemetry.read",
+      "what": "Read telemetry events",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "since": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "array",
+        "items": {}
+      },
+      "owner_only": false
+    },
+    {
+      "name": "db.schema",
+      "what": "List database tables",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tables": {}
+        },
+        "required": []
+      },
+      "owner_only": false
+    },
+    {
+      "name": "db.read",
+      "what": "Read rows from one table",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "table": {
+            "type": "string"
+          },
+          "where": {},
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      },
+      "output": {
+        "type": "array",
+        "items": {}
+      },
+      "owner_only": false
+    },
+    {
+      "name": "via.describe",
+      "what": "Describe Via",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {},
+      "owner_only": false
+    }
+  ],
+  "parts": [
+    {
+      "name": "anthropic",
+      "kind": "provider",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "openai",
+      "kind": "provider",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "gemini",
+      "kind": "provider",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "local",
+      "kind": "provider",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "provider",
+      "kind": "port",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "reader",
+      "kind": "port",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "runner",
+      "kind": "port",
+      "on": false,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "panel",
+      "kind": "port",
+      "on": false,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "source",
+      "kind": "port",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "anthropic",
+      "kind": "extension",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "openai",
+      "kind": "extension",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "gemini",
+      "kind": "extension",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "local",
+      "kind": "extension",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "image",
+      "kind": "extension",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "pdf",
+      "kind": "extension",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "text",
+      "kind": "extension",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "skill",
+      "kind": "extension",
+      "on": true,
+      "takes": [],
+      "gives": []
+    },
+    {
+      "name": "mcp",
+      "kind": "extension",
+      "on": true,
+      "takes": [],
+      "gives": []
+    }
+  ],
+  "unconnected": [
+    "runner has no extension",
+    "panel has no extension",
+    "no model is saved",
+    "no default model",
+    "telemetry is off"
+  ],
+  "possibilities": [
+    {
+      "title": "List the chats",
+      "uses": [
+        "chats.list"
+      ],
+      "needs": []
+    },
+    {
+      "title": "Start a chat and send a message",
+      "uses": [
+        "chats.create",
+        "chats.send"
+      ],
+      "needs": [
+        "a saved model"
+      ]
+    },
+    {
+      "title": "Save a local model",
+      "uses": [
+        "models.save",
+        "models.setDefault"
+      ],
+      "needs": []
+    },
+    {
+      "title": "Add a skill and try its station",
+      "uses": [
+        "sources.inspectSkill",
+        "sources.approve",
+        "stations.try"
+      ],
+      "needs": [
+        "a skill folder"
+      ]
+    },
+    {
+      "title": "Add an MCP server",
+      "uses": [
+        "sources.inspectMcp",
+        "sources.approve"
+      ],
+      "needs": [
+        "a server address"
+      ]
+    },
+    {
+      "title": "Save and run a pipe",
+      "uses": [
+        "pipes.save",
+        "pipes.run",
+        "runs.get"
+      ],
+      "needs": [
+        "an approved source"
+      ]
+    },
+    {
+      "title": "Check a pipe before saving",
+      "uses": [
+        "pipes.check"
+      ],
+      "needs": [
+        "an approved source"
+      ]
+    },
+    {
+      "title": "Read what was recorded",
+      "uses": [
+        "telemetry.configure",
+        "telemetry.read"
+      ],
+      "needs": []
+    },
+    {
+      "title": "Look at the database tables",
+      "uses": [
+        "db.schema",
+        "db.read"
+      ],
+      "needs": []
+    },
+    {
+      "title": "Describe the app again",
+      "uses": [
+        "via.describe"
+      ],
+      "needs": []
+    },
+    {
+      "title": "Switch a station off",
+      "uses": [
+        "sources.setEnabled"
+      ],
+      "needs": [
+        "an approved source"
+      ]
+    }
+  ],
+  "records": {
+    "telemetry": {
+      "on": false,
+      "points": {
+        "chat.call": {
+          "chat": "int",
+          "message": "int",
+          "provider": "id",
+          "model": "id",
+          "outcome": [
+            "done",
+            "cut",
+            "error",
+            "stopped"
+          ],
+          "ttft_ms": "int",
+          "gen_ms": "int",
+          "input_tokens": "int",
+          "output_tokens": "int",
+          "reasoning_tokens": "int",
+          "prompt": "text",
+          "reply": "text"
+        },
+        "engine.call": {
+          "step": "id",
+          "attempt": "int",
+          "model": "id",
+          "outcome": [
+            "finished",
+            "stopped",
+            "cut",
+            "refused",
+            "error"
+          ],
+          "duration_ms": "int",
+          "input_tokens": "int",
+          "output_tokens": "int",
+          "prompt_sha256": "hash",
+          "reply_sha256": "hash",
+          "prompt": "text",
+          "reply": "text"
+        },
+        "pipe.run": {
+          "run": "int",
+          "pipe_revision": "hash",
+          "outcome": [
+            "started",
+            "done",
+            "held"
+          ]
+        },
+        "pipe.node": {
+          "run": "int",
+          "step": "id",
+          "station": "id",
+          "ports": "id",
+          "attempt": "int",
+          "node": "hash",
+          "outcome": [
+            "settled",
+            "failed",
+            "refused"
+          ],
+          "reason": [
+            "none",
+            "bad_reply",
+            "model_error",
+            "model_stopped",
+            "script_exit",
+            "no_box",
+            "not_allowed",
+            "switched_off",
+            "changed",
+            "server_down",
+            "tool_error",
+            "adapter_refused",
+            "stopped"
+          ],
+          "duration_ms": "int",
+          "input_tokens": "int",
+          "output_tokens": "int",
+          "prompt": "text",
+          "reply": "text"
+        },
+        "pipe.adapter": {
+          "run": "int",
+          "route": "id",
+          "adapter": "id",
+          "outcome": [
+            "settled",
+            "failed"
+          ]
+        },
+        "mcp.request": {
+          "source": "int",
+          "method": [
+            "list",
+            "call"
+          ],
+          "outcome": [
+            "ok",
+            "error"
+          ],
+          "duration_ms": "int"
+        },
+        "script.exec": {
+          "source": "int",
+          "station": "id",
+          "outcome": [
+            "ok",
+            "error",
+            "timeout"
+          ],
+          "exit": "int",
+          "duration_ms": "int"
+        }
+      }
+    },
+    "always_kept": [
+      "chat messages with timing and token columns",
+      "engine job folder telemetry",
+      "dataDir ast",
+      "dataDir runs"
+    ]
+  },
+  "database": {
+    "tables": {
+      "attachments": [
+        "id",
+        "message_id",
+        "name",
+        "kind",
+        "mime",
+        "size",
+        "sha256",
+        "text"
+      ],
+      "chats": [
+        "id",
+        "title",
+        "folder_id",
+        "project_id",
+        "model_id",
+        "created_ms",
+        "updated_ms"
+      ],
+      "folders": [
+        "id",
+        "kind",
+        "name",
+        "created_ms"
+      ],
+      "messages": [
+        "id",
+        "chat_id",
+        "role",
+        "text",
+        "status",
+        "error",
+        "replaced",
+        "model_label",
+        "created_ms",
+        "first_token_ms",
+        "finished_ms",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_tokens",
+        "ttft_ms",
+        "gen_ms"
+      ],
+      "meta": [
+        "key",
+        "value"
+      ],
+      "models": [
+        "id",
+        "provider",
+        "model",
+        "base_url",
+        "created_ms"
+      ],
+      "pipes": [
+        "id",
+        "name",
+        "body",
+        "revision",
+        "created_ms"
+      ],
+      "project_files": [
+        "id",
+        "project_id",
+        "name",
+        "size",
+        "text",
+        "created_ms"
+      ],
+      "projects": [
+        "id",
+        "name",
+        "instructions",
+        "folder_id",
+        "created_ms"
+      ],
+      "runs": [
+        "id",
+        "pipe_id",
+        "pipe_revision",
+        "status",
+        "reason",
+        "nodes",
+        "started_ms",
+        "ended_ms"
+      ],
+      "sources": [
+        "id",
+        "kind",
+        "name",
+        "revision",
+        "config",
+        "granted",
+        "enabled",
+        "created_ms"
+      ],
+      "stations": [
+        "id",
+        "source_id",
+        "name",
+        "manifest",
+        "enabled"
+      ]
+    }
+  }
+}

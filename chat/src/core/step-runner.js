@@ -31,6 +31,12 @@ function stepRunner(manifest, box, grant) {
         writeInside(job.jobDir, String(op.path), String(op.text));
         return true;
       },
+      async call(op) {
+        const name = String(op.name || '');
+        if (!grant.includes('call:' + name)) throw new Error(`${manifest.id} was not granted call:${name}`);
+        if (!deps.endpoints) throw new Error(`${manifest.id} was not granted call:${name}`);
+        return deps.endpoints.call(name, op.args || {}, { runner: true, caller: manifest.id });
+      },
       async exec(op) {
         if (!grant.includes('job:exec')) throw new Error(`${manifest.id} was not granted job:exec`);
         if (!Array.isArray(op.command) || !op.command.length || !op.command.every((a) => typeof a === 'string')) throw new Error('command must be a list of strings');
