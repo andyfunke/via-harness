@@ -334,3 +334,8 @@ button.quiet, select.quiet { border-color: transparent; background: transparent;
 
 .panel-table { border-collapse: collapse; }
 .panel-table th, .panel-table td { text-align: left; padding: 4px 12px 4px 0; }
+
+.archive-review { padding: 12px 20px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; font-size: 13px; max-height: 46vh; overflow: auto; }
+.archive-choices { display: grid; gap: 5px; margin: 9px 0; max-height: 18vh; overflow: auto; }
+.archive-choices label { cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.archive-choices input { width: auto; accent-color: var(--accent); }

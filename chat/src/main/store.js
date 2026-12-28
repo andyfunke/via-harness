@@ -231,7 +231,7 @@ function openStore(dataDir, now = Date.now) {
 
     getChat(id) {
       const chat = row('chats', id);
-      return { ...chat, messages: getMessages(id), total: store.total(id) };
+      return { ...chat, messages: getMessages(id), total: store.total(id, true) };
     },
 
     // Messages
@@ -273,16 +273,19 @@ function openStore(dataDir, now = Date.now) {
     },
 
     // Counts every assistant reply, including replaced ones.
-    total(chatId) {
+    total(chatId, split = false) {
       row('chats', chatId);
       const sums = get(`
         SELECT
+          SUM(CASE WHEN output_tokens IS NOT NULL THEN input_tokens END) AS sent,
+          SUM(CASE WHEN input_tokens IS NOT NULL THEN output_tokens END) AS received,
           COALESCE(SUM(CASE WHEN input_tokens IS NOT NULL AND output_tokens IS NOT NULL
             THEN input_tokens + output_tokens ELSE 0 END), 0) AS tokens,
           COALESCE(SUM(CASE WHEN status <> 'streaming' AND (input_tokens IS NULL OR output_tokens IS NULL)
             THEN 1 ELSE 0 END), 0) AS uncounted
         FROM messages WHERE chat_id = ? AND role = 'assistant'`, chatId);
-      return { tokens: Number(sums.tokens), uncounted: Number(sums.uncounted) };
+      return { tokens: Number(sums.tokens), uncounted: Number(sums.uncounted),
+        ...(split ? { sent: sums.sent, received: sums.received } : {}) };
     },
 
     // Models

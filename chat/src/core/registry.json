@@ -41,14 +41,14 @@
    "kind": "part",
    "slug": "src/core/commands/projects.js",
    "owner": "core",
-   "revision": "9990ff5b3869d0aa88b92816515889d5831a6f91e88a3c944c68d556e7fa591a"
+   "revision": "d149b070095136d7d8f140f691e7923f12af36b01c0fdb226b81ed5e3ead395e"
   },
   {
    "key": "via:4a3041eea40fb6bc02af",
    "kind": "part",
    "slug": "src/core/commands/sending.js",
    "owner": "core",
-   "revision": "214545dd9e3702a01114adb268707ae67466cae8c8eefd44c2e44aab15d7502b"
+   "revision": "0c6a330822f61622bf9da1de60f13ddbcb2132ddd8686482d9412bea27f6be11"
   },
   {
    "key": "via:2a1277805a61b5e8fa10",
@@ -125,7 +125,7 @@
    "kind": "part",
    "slug": "src/core/surface.json",
    "owner": "core",
-   "revision": "32660e8357cf994d71fdb78e381709329266052c89180c27af06723d8a91a506"
+   "revision": "b1be1f06874ddce382a2166ed79aac1763940d03a76e4b1a9118f2b5d15d3552"
   },
   {
    "key": "via:2a022cb1278274a59dfc",
@@ -191,11 +191,25 @@
    "revision": "e249470892b4a5f13d98cf528a3b4a1cdf3155c6370653d7c46ed80c5ff3d48b"
   },
   {
+   "key": "via:2156a30292b3efd89055",
+   "kind": "part",
+   "slug": "src/extensions/via.reader.basic/documents.js",
+   "owner": "via.reader.basic",
+   "revision": "cd76f4889a6a4ec3f0b592f3707f449aef19701e108e1821d0782390a825a9c1"
+  },
+  {
    "key": "via:e732c2ab171a6d295a2d",
    "kind": "part",
    "slug": "src/extensions/via.reader.basic/index.js",
    "owner": "via.reader.basic",
-   "revision": "7b1a97904c449eff568fdeecc049518b41d4936a52c0e7de5643ed7c11ee0606"
+   "revision": "1b1d1559f3e68a958bd79c37ace2a4349ccf1739887465d7c697b8024495a258"
+  },
+  {
+   "key": "via:8e976b3d0f77ee986d1c",
+   "kind": "part",
+   "slug": "src/extensions/via.reader.basic/office.js",
+   "owner": "via.reader.basic",
+   "revision": "a25aad0c07e519e207e7416db8865ad446ead94639dda58db54fd6a10fc3408d"
   },
   {
    "key": "via:c0bd66c0b121cafbca09",
@@ -209,14 +223,14 @@
    "kind": "part",
    "slug": "src/main/api.js",
    "owner": "core",
-   "revision": "c996a92c32362bb05acd617fbbb1f7dd003517b49b1801a245acffd5fe9295b6"
+   "revision": "908e99589486ee5022b346068ed03b6366576304883efa358f0f5eb6fc962fa8"
   },
   {
    "key": "via:89d51b781a564952b3c6",
    "kind": "part",
    "slug": "src/main/attach.js",
    "owner": "core",
-   "revision": "6823cc6a3e749f10dc1d89159f703ab1b3506037884b17e3030cc7d61f1db59c"
+   "revision": "40764610a6b9bfa8670d46b6b4a7c4167897c2f84c919bc74154f088bec34b08"
   },
   {
    "key": "via:f0976fd0bf6404f276a3",
@@ -230,7 +244,7 @@
    "kind": "part",
    "slug": "src/main/main.js",
    "owner": "core",
-   "revision": "0d0658a3cccba7f7bc7740c4b0bd68e771f83077f5672ad44da2a6e430eb9abc"
+   "revision": "f2b0b6c9f83f9db8a420f1d93db05e5e91c21916f860dbec48d183689398d3fd"
   },
   {
    "key": "via:a455a03394ddd121ac74",
@@ -433,7 +447,7 @@
    "kind": "part",
    "slug": "src/main/store.js",
    "owner": "core",
-   "revision": "5148110085eb5dc956e3bef1b21a30af042b32250ea8dc80bf5115750c99cbf5"
+   "revision": "39ce4fd9daff596f17301423d6f613675a5dc4e082ed0eedb59cfa2fb5d9d2f0"
   },
   {
    "key": "via:0d340a6c614463751149",
@@ -454,14 +468,14 @@
    "kind": "part",
    "slug": "src/ui/chat.js",
    "owner": "core",
-   "revision": "dc7086403c689609c7496da4d52f74cad01f260b3402ff31b7a20a51598b1c73"
+   "revision": "183618e3de9457d79c11337f28468699497951b8b0a71f515eda2dd11788a8e5"
   },
   {
    "key": "via:739f3546608796bee2a7",
    "kind": "part",
    "slug": "src/ui/format.js",
    "owner": "core",
-   "revision": "1ca69a2ab98280dcf024585d68c4fc8b6f83d3daaf5be872ad741bb2cc387d90"
+   "revision": "00e9f5fe69f1b0a31959875b9d2ed2523a544885c8f0f9a1f964a8ac885fe93d"
   },
   {
    "key": "via:18422dc98033123574a3",
@@ -496,7 +510,7 @@
    "kind": "part",
    "slug": "src/ui/style.css",
    "owner": "core",
-   "revision": "157f5354fdae23399a0a86f38fd76ded72f18de1bb4a2b9636dbbb9ac37a12d1"
+   "revision": "810a367e717779261affa4682abcefd07dbe3c40a0480bcd9b8ba523a47fb738"
   },
   {
    "key": "via:8033f3453131f6d786e6",

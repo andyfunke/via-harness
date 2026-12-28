@@ -26,8 +26,26 @@ function createApi({ store, keys, dialog, clipboard, emit, stream = require('./p
   const fileList = (projectId) => store.projectFiles(projectId).map((f) => ({ id: f.id, name: f.name, size: f.size }));
   const none = (value) => (value === undefined ? null : value);
 
-  const ctx = { store, keys, clipboard, applyTheme, problems, sender, picked, choose, fileList, none };
-  const api = {};
+  let pending, reviewId = 0;
+  function review(name, files, skipped) {
+    if (pending) throw Error('Finish the current archive selection first');
+    return new Promise(resolve => {
+      const id = ++reviewId;
+      pending = { id, resolve };
+      emit({ type: 'archive', id, name, files, skipped: skipped.length });
+    });
+  }
+
+  const ctx = { review, store, keys, clipboard, applyTheme, problems, sender, picked, choose, fileList, none };
+  const api = {
+    selectArchive({ id, files }) {
+      if (!pending || pending.id !== id || !Array.isArray(files)) throw Error('No matching archive');
+      const { resolve } = pending;
+      pending = null;
+      resolve(files);
+      return null;
+    }
+  };
   for (const group of groups) {
     for (const [name, command] of Object.entries(group(ctx))) {
       if (api[name]) throw new Error(`command ${name} is defined twice`);

@@ -1,5 +1,6 @@
 cbc510490e57a1629710f1d557ad80faa84bd609d2fddb45d9ae69a0351a1541  playwright.config.js
 f79012447e9a7f2186cd1af192edb3d9c1ce2d81e259eeb73e045f0c8c04aa94  scripts/verify.js
+c9711e1c7f926d0e99ec6903eacf1ef25c97dd5bf3f4be0915ed52fc2af3020a  test/e2e/archive.spec.js
 495f7b8d40f74d94544ce55c41dec73b3ece66ed3f6de6ac70337a6dbd697b7e  test/e2e/attach.spec.js
 a40443b896ae4a4115e57827d919898105b542ba92cfd9badb6c0960424789a4  test/e2e/chat.spec.js
 1709c1bad049b74a5e3e5f36cc95cfaf572fc4b349fd3cf3c9534759a1e96235  test/e2e/extra-copy-code.spec.js
@@ -23,6 +24,7 @@ d0ba8f514249974875a3378b62da710c58e33763dcebe3e742ede6293f925a16  test/pdf-fixtu
 d6b817e92f11757ceb286130f1baf5724da6bae88c789bd1d83dc06023053c22  test/unit/attach-send.test.js
 421aecd49479162c4fbb593a3afa962fa4826a7104edd28711687a1c9967ab7a  test/unit/attach.test.js
 dfb14f0b76f386675e891a0e44a419dccb75a7e81ab4ff8de09cf5b1f74cdf5c  test/unit/broker.test.js
+cb3bce94d93e165083b415cd9fbdba5ac172b805d7703b942c7d69b6d4c81336  test/unit/documents.test.js
 f20682b11f2b0a1d1529146dbb4268d8ce515aafbb3d7b0a07e4990dca87639f  test/unit/extra-autosave.test.js
 622172d0d4d0d14543e6d2584aac93e0e2e059421de0eb550d3cad1828a40b7b  test/unit/extra-model-switch.test.js
 0fd4b599ad8e9517cd684ca5360574d2e977b9a1f58f3ee18b6511f28e16fa62  test/unit/extra-search.test.js

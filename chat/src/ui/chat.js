@@ -282,6 +282,52 @@ function onDone(ev) {
 
 function onEvent(ev) {
   if (!ev || typeof ev !== 'object') return;
+  if (ev.type === 'archive') return reviewArchive(ev);
   if (ev.type === 'delta') onDelta(ev);
   else if (ev.type === 'done') onDone(ev);
+}
+
+// Review archive contents in place. Only names cross into the renderer before consent.
+function reviewArchive({ id, name, files, skipped }) {
+  const box = el('section', 'archive-review');
+  const choices = el('div', 'archive-choices');
+  const buttons = el('div', 'row-buttons');
+  const send = el('button', 'primary', 'Include selected');
+  const all = el('button', 'quiet', 'Select all');
+  const cancel = el('button', 'quiet', 'Cancel');
+  const selected = new Set();
+  function update() {
+    send.disabled = selected.size === 0;
+    all.textContent = selected.size === files.length ? 'Clear all' : 'Select all';
+  }
+  for (const file of files) {
+    const label = el('label');
+    const check = el('input');
+    check.type = 'checkbox';
+    check.onchange = () => {
+      if (check.checked) selected.add(file); else selected.delete(file);
+      update();
+    };
+    label.append(check, document.createTextNode(file));
+    choices.append(label);
+  }
+  all.onclick = () => {
+    const value = selected.size !== files.length;
+    for (const check of choices.querySelectorAll('input')) {
+      check.checked = value;
+      check.onchange();
+    }
+  };
+  const finish = files => run(async () => {
+    await call('selectArchive', { id, files });
+    box.remove();
+  });
+  send.onclick = () => finish([...selected]);
+  cancel.onclick = () => finish([]);
+  buttons.append(send, all, cancel);
+  box.append(el('strong', '', name), el('div', 'muted',
+    'Selected text goes into chat or project history and may be sent to the configured provider.' +
+    (skipped ? ' Skipped ' + skipped + ' hidden or unsupported entries.' : '')), choices, buttons);
+  update();
+  document.querySelector('.main').prepend(box);
 }

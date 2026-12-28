@@ -29,6 +29,8 @@ app.whenReady().then(async () => {
   const applyTheme = (theme) => { nativeTheme.themeSource = theme; };
   applyTheme(store.getSetting('theme') || 'system');
   const win = new BrowserWindow({
+    // Only suppress windows in an explicitly isolated test profile.
+    show: !(process.env.VIA_HOME && process.env.VIA_TEST_HIDDEN === '1'),
     width: 1100, height: 750,
     minWidth: 640, minHeight: 440,
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#1b1b1a' : '#f7f7f5', // no white flash in dark mode

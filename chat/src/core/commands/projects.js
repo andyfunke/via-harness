@@ -1,7 +1,7 @@
 // Projects and their files.
 const { readAll } = require('../../main/attach');
 
-module.exports = ({ store, none, choose, fileList }) => ({
+module.exports = ({ store, none, choose, review, fileList }) => ({
   async createProject({ name, folderId }) { return store.createProject(name, folderId); },
   async updateProject({ id, name, instructions, folderId }) {
     return none(store.updateProject(id, { name, instructions, folderId }));
@@ -13,8 +13,8 @@ module.exports = ({ store, none, choose, fileList }) => ({
     return { ...project, files: fileList(id) };
   },
   async addProjectFiles({ id }) {
-    const files = await readAll(await choose());
-    if (files.some((f) => f.kind === 'image')) throw new Error('projects take text and PDF files only');
+    const files = await readAll(await choose(), review);
+    if (files.some((f) => f.kind === 'image')) throw new Error('projects take text and PDF files only (including text extracted from Word, Excel and archives)');
     for (const f of files) store.addProjectFile(id, { name: f.name, size: f.size, text: f.text });
     return fileList(id);
   },

@@ -23,6 +23,7 @@
   "retry",
   "saveModel",
   "search",
+  "selectArchive",
   "send",
   "setDefaultModel",
   "setTheme",
@@ -104,6 +105,7 @@
   ]
  },
  "events": [
+  "archive",
   "delta",
   "done"
  ],
@@ -112,7 +114,8 @@
   "VIA_HARNESS",
   "VIA_HOME",
   "VIA_MAKE_JOB",
-  "VIA_PYTHON"
+  "VIA_PYTHON",
+  "VIA_TEST_HIDDEN"
  ],
  "jobModes": [
   "engine",
@@ -192,7 +195,10 @@
   "tree"
  ],
  "dependencies": [
+  "@e965/xlsx",
+  "libarchive-wasm",
   "markdown-it",
-  "pdfjs-dist"
+  "pdfjs-dist",
+  "saxes"
  ]
 }

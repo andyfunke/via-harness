@@ -19,7 +19,8 @@
       `in ${show(m.input_tokens)} out ${show(m.output_tokens)}`;
   }
   function totalLine(t) {
-    return `Total tokens: ${t.tokens}` + (t.uncounted ? ` (+${t.uncounted} uncounted)` : '');
+    return `Total tokens: ${t.tokens}` + (t.uncounted ? ` (+${t.uncounted} uncounted)` : '') +
+      (t.sent === undefined ? '' : ` · ↑ ${show(t.sent)} in  ↓ ${show(t.received)} out`);
   }
   const api = { formatStamp, tps, metaLine, totalLine };
   if (typeof module !== 'undefined') module.exports = api; else root.viaFormat = api;

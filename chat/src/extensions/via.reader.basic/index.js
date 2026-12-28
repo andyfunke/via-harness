@@ -21,7 +21,7 @@ const pdf = {
   extensions: ['.pdf'], kind: 'pdf', mime: () => 'application/pdf', maxMB: 10,
   async read(buffer, name) {
     const text = await extractPdfText(buffer);
-    if (text.trim() === '') throw new Error(`${name} has no readable text`);
+    if (text.trim() === '') throw new Error(`${name} has no readable text. Run OCR locally and attach a searchable PDF`);
     return text;
   },
 };
@@ -40,4 +40,4 @@ const text = {
   },
 };
 
-module.exports = { image, pdf, text };
+module.exports = { image, pdf, office: require('./office'), text };
